@@ -1096,6 +1096,18 @@ html.ko .closing h2 {
   color: var(--navy);
 }
 
+.pdf-btn.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.pdf-btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .site-foot {
   padding-block: 2rem;
   font-size: 0.84rem;
@@ -1104,4 +1116,289 @@ html.ko .closing h2 {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+/* ---------- print: clean A4 output ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .site-head,
+  .lang-switch,
+  .pdf-row {
+    display: none !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hero {
+    padding-block: 0 1.2rem;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 32mm;
+    gap: 8mm;
+    align-items: start;
+  }
+
+  .hero h1 {
+    font-size: 28pt;
+    line-height: 1.08;
+  }
+
+  .hero .lede {
+    font-size: 11pt;
+    margin-top: 0.6rem;
+    max-width: none;
+  }
+
+  .portrait {
+    max-width: 32mm;
+    border-radius: 2mm;
+  }
+
+  .hero-facts {
+    font-size: 8.5pt;
+  }
+
+  .status-row {
+    margin-top: 0.8rem;
+    gap: 0.3rem;
+  }
+
+  .chip {
+    font-size: 8pt;
+    padding: 0.2rem 0.5rem;
+    border-color: #999;
+  }
+
+  .section {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .section-head {
+    margin-bottom: 0.9rem;
+    gap: 8mm;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.3rem;
+  }
+
+  .section-head h2 {
+    font-size: 17pt;
+  }
+
+  .section-sub {
+    font-size: 9pt;
+  }
+
+  .metric {
+    padding: 0.6rem 0.6rem 0.2rem 0;
+    break-inside: avoid;
+  }
+
+  .metric .num {
+    font-size: 22pt;
+  }
+
+  .metric .label {
+    font-size: 9pt;
+  }
+
+  .metric .detail {
+    font-size: 8.2pt;
+  }
+
+  .statement {
+    margin-top: 1.2rem;
+    gap: 8mm;
+  }
+
+  .statement p {
+    font-size: 10.5pt;
+  }
+
+  .statement aside {
+    font-size: 8.5pt;
+  }
+
+  .job,
+  .case,
+  .choice,
+  .avail-cell,
+  .infra-box,
+  .also-item,
+  .fig {
+    break-inside: avoid;
+  }
+
+  .job {
+    padding-block: 0.7rem;
+    gap: 6mm;
+  }
+
+  .case {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 8mm;
+    padding-top: 0.8rem;
+  }
+
+  .case:nth-child(even) .case-media {
+    order: 0;
+  }
+
+  .case h3 {
+    font-size: 16pt;
+  }
+
+  .case .tagline {
+    font-size: 10pt;
+  }
+
+  .case-stack {
+    font-size: 7.5pt;
+  }
+
+  .case-body {
+    font-size: 9pt;
+    gap: 0.3rem;
+  }
+
+  .case-media img {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    border-radius: 2mm;
+  }
+
+  .case-media.tall img {
+    max-height: 65mm;
+  }
+
+  .case.single {
+    max-width: none;
+  }
+
+  .domains {
+    gap: 0.25rem;
+  }
+
+  .domain {
+    font-size: 8pt;
+    padding: 0.3rem;
+  }
+
+  .choices {
+    margin-top: 1.2rem;
+    grid-template-columns: 1fr 1fr;
+    border-color: #bbb;
+    background: #bbb;
+    border-radius: 2mm;
+  }
+
+  .choice {
+    padding: 0.8rem 1rem;
+    background: #fff;
+  }
+
+  .choice p {
+    font-size: 8.8pt;
+  }
+
+  .also {
+    gap: 8mm;
+  }
+
+  .infra-box {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #999;
+    border-radius: 2mm;
+    padding: 0.9rem 1rem;
+  }
+
+  .infra-box h3,
+  .infra-box p,
+  .infra-stats .v {
+    color: #111 !important;
+  }
+
+  .infra-box p {
+    color: #333 !important;
+    font-size: 9pt;
+  }
+
+  .infra-stats {
+    border-top-color: #ccc;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+  }
+
+  .infra-stats .k {
+    color: #555 !important;
+    font-size: 8pt;
+  }
+
+  .closing {
+    background: #fff !important;
+    border-bottom: 0;
+  }
+
+  .closing h2 {
+    font-size: 22pt;
+  }
+
+  .closing .close-lede {
+    font-size: 10.5pt;
+  }
+
+  .avail {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 1rem;
+    border-color: #bbb;
+    background: #bbb;
+    border-radius: 2mm;
+  }
+
+  .avail-cell {
+    background: #fff;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .avail-cell p {
+    font-size: 8.8pt;
+  }
+
+  .contact {
+    margin-top: 1rem;
+    font-size: 9.5pt;
+  }
+
+  .site-foot {
+    padding-block: 0.8rem 0;
+    font-size: 8.5pt;
+    border-top: 1px solid #ccc;
+  }
 }
