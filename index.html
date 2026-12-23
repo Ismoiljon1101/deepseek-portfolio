@@ -11,9 +11,13 @@
   <meta property="og:image" content="assets/me.jpg">
   <meta name="theme-color" content="#faf8f4">
   <link rel="preload" as="image" href="assets/me.jpg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<a class="skip-link" href="#top" data-ko="본문으로 건너뛰기">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
@@ -88,7 +92,7 @@
         <div class="metric">
           <span class="num">2</span>
           <span class="label" data-ko="실사용 중인 프로덕트">Products with real business users</span>
-          <span class="detail" data-ko="고객사 마켓플레이스, 주문 6,000건+ 레스토랑 POS">A client's marketplace and a restaurant POS with 6,000+ orders rung up</span>
+          <span class="detail" data-ko="고객사 마켓플레이스, 주문 6,000건+ 레스토랑 POS">A client’s marketplace and a restaurant POS with 6,000+ orders rung up</span>
         </div>
         <div class="metric">
           <span class="num">9</span>
@@ -103,8 +107,8 @@
       </div>
 
       <div class="statement">
-        <p data-ko="서울에서 일하는 풀스택 엔지니어 이스모일존 마샤리포프입니다. 지금은 Milana Premium의 제조 ERP 소프트웨어를 만들고 있고, Braintrust에서 검증된 엔지니어로 일하고 있습니다. 레스토랑은 지금 제가 만든 POS로 주문을 받고, 한국의 무슬림 커뮤니티는 제가 만든 마켓플레이스에서 장을 봅니다.">I'm Ismoiljon, a full-stack engineer in Seoul. Right now I build ERP software for Milana Premium, and I'm a vetted engineer on Braintrust. A restaurant in Tashkent runs on a POS I wrote, and a halal marketplace I built serves customers in Korea.</p>
-        <aside data-ko="이 페이지의 모든 주장에는 URL, 저장소, 또는 실행 중인 프로세스가 있습니다. 직접 확인하시길 권합니다.">Every claim on this page has a URL, a repository or a running process behind it. I'd rather you check.</aside>
+        <p data-ko="서울에서 일하는 풀스택 엔지니어 이스모일존 마샤리포프입니다. 지금은 Milana Premium의 제조 ERP 소프트웨어를 만들고 있고, Braintrust에서 검증된 엔지니어로 일하고 있습니다. 레스토랑은 지금 제가 만든 POS로 주문을 받고, 한국의 무슬림 커뮤니티는 제가 만든 마켓플레이스에서 장을 봅니다.">I’m Ismoiljon, a full-stack engineer in Seoul. Right now I build ERP software for Milana Premium, and I’m a vetted engineer on Braintrust. A restaurant in Tashkent runs on a POS I wrote, and a halal marketplace I built serves customers in Korea.</p>
+        <p class="statement-note" data-ko="이 페이지의 모든 주장에는 URL, 저장소, 또는 실행 중인 프로세스가 있습니다. 직접 확인하시길 권합니다.">Every claim on this page has a URL, a repository or a running process behind it. I’d rather you check.</p>
       </div>
     </div>
   </section>
@@ -165,7 +169,7 @@
           </div>
           <ul>
             <li data-ko="Docker와 REST/GraphQL 통합 가이드를 작성해 수강생 50명 이상의 공식 교재로 채택.">Wrote Docker and REST/GraphQL integration guides adopted as official course material for 50+ students.</li>
-            <li data-ko="Abolghasem Sadeghi-Niaraki 교수님의 웹 개발 강의 조교.">TA for Prof. Abolghasem Sadeghi-Niaraki's web development course.</li>
+            <li data-ko="Abolghasem Sadeghi-Niaraki 교수님의 웹 개발 강의 조교.">TA for Prof. Abolghasem Sadeghi-Niaraki’s web development course.</li>
           </ul>
         </article>
 
@@ -204,8 +208,8 @@
             <p class="tagline" data-ko="와이파이가 불안한 매장을 위해 만든 레스토랑 포스.">A restaurant point-of-sale built for a room with bad Wi-Fi.</p>
             <p class="case-stack">Bun · NestJS · bun:sqlite + Drizzle ORM · React (3 PWAs) · ESC/POS over TCP · NSIS · nssm · Cloudflare Tunnel</p>
             <div class="case-body">
-              <p data-ko="<strong>문제.</strong> 타슈켄트의 버거 레스토랑은 종이 주문서로 운영했습니다. 주방에서 주문서를 잃어버렸고, 계산대와 주방 대기열은 서로 맞지 않았습니다. 클라우드 POS는 인터넷이 항상 켜져 있다고 가정했지만, 그 매장은 아니었습니다."><strong>The problem.</strong> A burger restaurant in Tashkent ran on paper tickets: the kitchen lost them, and the till disagreed with the queue. Every cloud POS assumed the internet stays up. In that building it doesn't.</p>
-              <p data-ko="<strong>제가 만든 것.</strong> 매장 PC 자체에서 돌아가는 LAN 로컬 서버가 React PWA 3개를 서빙합니다. 46MB NSIS 설치 파일 하나가 Windows 서비스로 등록되고, 하드웨어에 묶인 AES-256-GCM 라이선스는 소유자가 되돌릴 수 없습니다. ESC/POS 프린터 탐색은 500ms 타임아웃으로 병렬 프로브하고, 출력 실패 시 주문서가 사라지는 대신 웨이터 태블릿에 알림이 뜹니다."><strong>What I built.</strong> A LAN-local server on the restaurant's own PC serves three React PWAs; the cloud is optional. One 46MB NSIS installer runs as a Windows Service with hardware-bound AES-256-GCM licence state. ESC/POS discovery probes in parallel on a hard 500ms timeout, and a failed print raises a toast on the waiter's tablet instead of vanishing.</p>
+              <p data-ko="<strong>문제.</strong> 타슈켄트의 버거 레스토랑은 종이 주문서로 운영했습니다. 주방에서 주문서를 잃어버렸고, 계산대와 주방 대기열은 서로 맞지 않았습니다. 클라우드 POS는 인터넷이 항상 켜져 있다고 가정했지만, 그 매장은 아니었습니다."><strong>The problem.</strong> A burger restaurant in Tashkent ran on paper tickets: the kitchen lost them, and the till disagreed with the queue. Every cloud POS assumed the internet stays up. In that building it doesn’t.</p>
+              <p data-ko="<strong>제가 만든 것.</strong> 매장 PC 자체에서 돌아가는 LAN 로컬 서버가 React PWA 3개를 서빙합니다. 46MB NSIS 설치 파일 하나가 Windows 서비스로 등록되고, 하드웨어에 묶인 AES-256-GCM 라이선스는 소유자가 되돌릴 수 없습니다. ESC/POS 프린터 탐색은 500ms 타임아웃으로 병렬 프로브하고, 출력 실패 시 주문서가 사라지는 대신 웨이터 태블릿에 알림이 뜹니다."><strong>What I built.</strong> A LAN-local server on the restaurant’s own PC serves three React PWAs; the cloud is optional. One 46MB NSIS installer runs as a Windows Service with hardware-bound AES-256-GCM licence state. ESC/POS discovery probes in parallel on a hard 500ms timeout, and a failed print raises a toast on the waiter's tablet instead of vanishing.</p>
             </div>
             <div class="case-figures">
               <div class="fig"><span class="v">46MB</span><span class="k" data-ko="설치 파일 1개, 220MB에서 압축">one installer, compressed from 220MB</span></div>
@@ -245,10 +249,10 @@
           <div>
             <p class="case-meta"><span>Case study 03 · Fishlinic</span><span class="role-tag" data-ko="리드 아키텍트 · 커밋 111/136 (82%)">Lead architect · 111 of 136 commits (82%)</span></p>
             <h3>Fishlinic</h3>
-            <p class="tagline" data-ko="이상 징후를 알아채고 직접 조치할 수 있는 수족관.">An aquarium that notices what's wrong and can act on it.</p>
+            <p class="tagline" data-ko="이상 징후를 알아채고 직접 조치할 수 있는 수족관.">An aquarium that notices what’s wrong and can act on it.</p>
             <p class="case-stack">NestJS · TypeORM · Expo / React Native · FastAPI · YOLO · ConvLSTM-VAE + RandomForest · OpenRouter · Arduino C++ · SerialPort · Socket.IO</p>
             <div class="case-body">
-              <p data-ko="<strong>문제.</strong> 가정 수족관은 천천히 망가집니다. pH가 흔들리고 산소가 떨어지고 수온이 오릅니다. 아무도 보고 있지 않으면 대시보드는 도움이 되지 않습니다. 시스템이 스스로 알아채고 행동할 수 있어야 합니다."><strong>The problem.</strong> A home aquarium fails slowly: pH drifts, oxygen falls, temperature creeps. A dashboard doesn't solve it because nobody was watching. The system has to notice, and it has to be able to act.</p>
+              <p data-ko="<strong>문제.</strong> 가정 수족관은 천천히 망가집니다. pH가 흔들리고 산소가 떨어지고 수온이 오릅니다. 아무도 보고 있지 않으면 대시보드는 도움이 되지 않습니다. 시스템이 스스로 알아채고 행동할 수 있어야 합니다."><strong>The problem.</strong> A home aquarium fails slowly: pH drifts, oxygen falls, temperature creeps. A dashboard doesn’t solve it because nobody was watching. The system has to notice, and it has to be able to act.</p>
               <p data-ko="<strong>제가 만든 것.</strong> Arduino 센서 → USB 시리얼 → NestJS → Socket.IO → Expo 앱. 폴링 없는 단일 푸시 파이프라인. 에이전트 도구 9개(읽기 6, 쓰기 3)는 기본이 실행 전 확인이고, 5분마다 자동 수질 점검을 실행합니다. 시리얼 파서는 프레임 경계로 버퍼링하고 깨진 프레임에서도 살아남습니다."><strong>What I built.</strong> Arduino sensors over USB serial → NestJS → Socket.IO to an Expo app: one pushed pipeline, no polling. An agent with nine tools: six read, three write, confirm-before-act by default, with a 5-minute monitor sweep. The serial parser buffers on frame boundaries and survives malformed frames.</p>
             </div>
             <div class="case-figures">
@@ -367,7 +371,7 @@
           <p class="eyebrow" data-ko="그 외">Everything else</p>
           <h2 data-ko="만든 것, 그리고 지금도 돌아가는 것.">Also built, also running.</h2>
         </div>
-        <p class="section-sub" data-ko="케이스 스터디는 아니지만 모두 라이브이고 직접 열어볼 수 있습니다.">Not case studies, but they're live, and you can open any of them.</p>
+        <p class="section-sub" data-ko="케이스 스터디는 아니지만 모두 라이브이고 직접 열어볼 수 있습니다.">Not case studies, but they’re live, and you can open any of them.</p>
       </div>
 
       <div class="also">
@@ -412,8 +416,8 @@
   <section class="section closing" id="contact">
     <div class="wrap">
       <p class="eyebrow" data-ko="감사합니다">Thank you</p>
-      <h2 data-ko="신입에게 거는 도박이 아닙니다.">You're not betting on a graduate.</h2>
-      <p class="close-lede" data-ko="2027년 2월에 졸업하지만, 2021년 2월부터 돈을 받고 소프트웨어를 만들어 왔습니다. 한국에서 고객사의 플랫폼을 유지보수하고 있고, 제가 만든 POS는 실제 레스토랑이 쓰고 있습니다. 이 페이지의 모든 주장에는 URL, 저장소, 또는 실행 중인 프로세스가 있으며, 직접 확인하시길 권합니다.">I graduate in February 2027. I've also been paid to write software since February 2021, I maintain a client's platform live in Korea, and a restaurant runs on a POS I wrote. Every claim here has a URL, a repository or a running process behind it, and I'd rather you check.</p>
+      <h2 data-ko="신입에게 거는 도박이 아닙니다.">You’re not betting on a graduate.</h2>
+      <p class="close-lede" data-ko="2027년 2월에 졸업하지만, 2021년 2월부터 돈을 받고 소프트웨어를 만들어 왔습니다. 한국에서 고객사의 플랫폼을 유지보수하고 있고, 제가 만든 POS는 실제 레스토랑이 쓰고 있습니다. 이 페이지의 모든 주장에는 URL, 저장소, 또는 실행 중인 프로세스가 있으며, 직접 확인하시길 권합니다.">I graduate in February 2027. I’ve also been paid to write software since February 2021, I maintain a client’s platform live in Korea, and a restaurant runs on a POS I wrote. Every claim here has a URL, a repository or a running process behind it, and I’d rather you check.</p>
 
       <div class="avail">
         <div class="avail-cell">
