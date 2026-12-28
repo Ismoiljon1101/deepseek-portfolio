@@ -4,6 +4,8 @@ window.portfolioProjects = [
     title: 'MILANA Suite',
     category: 'software',
     status: { ko: '실무 · 계약 개발 · 2026.09–현재', en: 'Professional · contract · Sep 2026–present' },
+    featureStatus: { ko: '실무 · 계약 개발', en: 'Professional · contract' },
+    featureSummary: { ko: '제조 ERP 6개 업무 영역, 예측 플랫폼, 경영진 앱.', en: 'Manufacturing ERP, forecasting platform and executive app.' },
     summary: {
       ko: '의류 제조 ERP 6개 업무 영역을 담당하고 예측 플랫폼과 경영진용 모바일 앱을 구현했습니다.',
       en: 'Own six manufacturing ERP domains and build the forecasting platform and executive mobile app.'
@@ -39,6 +41,8 @@ window.portfolioProjects = [
     title: 'PosBoss',
     category: 'systems',
     status: { ko: '매장 도입 · 제품 개발 · 2025.12–현재', en: 'Restaurant deployment · product owner · Dec 2025–present' },
+    featureStatus: { ko: '매장 도입 · 제품 개발', en: 'Restaurant deployment · product owner' },
+    featureSummary: { ko: '기존 매장 PC와 LAN 프린터를 위한 오프라인 우선 POS.', en: 'Offline-first restaurant POS using existing PCs and LAN printers.' },
     summary: {
       ko: '인터넷 연결이 불안정해도 기존 매장 PC와 LAN 프린터로 주문을 처리하는 로컬 퍼스트 POS입니다.',
       en: 'Local-first restaurant POS that processes orders using existing PCs and LAN printers during internet outages.'
@@ -97,6 +101,7 @@ window.portfolioProjects = [
     title: 'MedAccess AI',
     category: 'ai',
     status: { ko: '연구 프로토타입 · 5인 팀 리드', en: 'Research prototype · team of five' },
+    featureSummary: { ko: '음성 질의, 임상 문서 검색, 로컬 이미지 추론.', en: 'Voice queries, clinical document retrieval and local image inference.' },
     summary: {
       ko: '음성 질의와 임상 문서 검색, 로컬 이미지 판독을 연결한 임상 의사결정 지원 연구 프로토타입입니다.',
       en: 'Clinical decision-support research prototype combining voice queries, clinical document retrieval and local image inference.'
@@ -129,6 +134,7 @@ window.portfolioProjects = [
     title: 'Fishlinic',
     category: 'systems',
     status: { ko: 'IoT 캡스톤 · 4인 팀 리드', en: 'IoT capstone · team of four' },
+    featureSummary: { ko: '수질 모니터링과 승인 기반 장비 제어.', en: 'Aquarium monitoring and approval-gated device control.' },
     summary: {
       ko: '스마트 수족관의 센서 데이터와 모바일 앱을 연결하고 실제 조작 전 사람의 승인을 받는 AI 에이전트를 구현했습니다.',
       en: 'Smart aquarium prototype with sensor data, a mobile app and an AI agent that requires approval before actuator writes.'

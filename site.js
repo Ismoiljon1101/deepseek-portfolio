@@ -60,7 +60,7 @@
     if (p.image) {
       let portrait = p.image.kind === "portrait";
       return '<div class="project-visual ' + (portrait ? "portrait" : "landscape") + '"><img src="' +
-        escape(p.image.src) + '" alt="' + escape(local(p.image.alt)) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div>';
+        escape(p.image.src) + '" alt="' + escape(local(p.image.alt)) + '"' + (eager ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async"></div>';
     }
     if (p.metric) {
       return '<div class="project-visual metric-visual"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>';
@@ -77,12 +77,14 @@
   }
 
   function card(p, featured = false) {
-    const artwork = featured || p.image || p.flow ? visual(p) : "";
+    const artwork = featured || p.image || p.flow ? visual(p, featured) : "";
+    const status = featured && p.featureStatus ? p.featureStatus : p.status;
+    const summary = featured && p.featureSummary ? p.featureSummary : p.summary;
     const linkText = featured ? label("details") : label("detailsCompact");
     return '<article class="project-card ' + (artwork ? "with-visual" : "") + '" data-project="' + escape(p.id) + '">' + artwork +
-      '<div class="project-body"><p class="project-status">' + escape(local(p.status)) + '</p>' +
+      '<div class="project-body"><p class="project-status">' + escape(local(status)) + '</p>' +
       '<h3 class="project-title"><a href="' + projectUrl(p.id) + '">' + escape(p.title) + '</a></h3>' +
-      '<p class="project-desc">' + escape(local(p.summary)) + '</p>' + metric(p) +
+      '<p class="project-desc">' + escape(local(summary)) + '</p>' + metric(p) +
       renderTags(p.stack, featured ? 3 : 4) + '</div><a class="card-link" href="' + projectUrl(p.id) +
       '" aria-label="' + escape(p.title + " — " + linkText) + '">' + escape(linkText) + '<span aria-hidden="true">→</span></a></article>';
   }
