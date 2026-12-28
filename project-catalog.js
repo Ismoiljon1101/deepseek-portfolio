@@ -56,11 +56,16 @@ window.portfolioProjects = [
     },
     stack: ['NestJS', 'Bun', 'SQLite', 'Drizzle', 'React', 'Socket.IO', 'MongoDB', 'NSIS', 'ESC/POS', 'KSNET'],
     metric: { value: '6,000+', ko: '초기 도입 누적 주문 (자체 집계)', en: 'Orders in initial deployment (self-reported)' },
-    image: { src: 'assets/projects/posboss-owner-redacted.webp', alt: { ko: 'PosBoss 관리자 주문 화면 · 운영 데이터 가림 처리', en: 'PosBoss manager order interface, operational values redacted' }, kind: 'landscape', caption: { ko: '관리자 주문 관리 · 운영 값 가림 처리', en: 'Owner order management · operational values redacted' } },
+    image: { src: 'assets/projects/posboss-live-admin-menu.webp', alt: { ko: 'Big Brothers Burger에서 운영 중인 PosBoss 메뉴 관리 화면', en: 'Live PosBoss menu-management interface at Big Brothers Burger' }, kind: 'landscape', caption: { ko: 'Big Brothers Burger 운영 화면 · 이중 언어 메뉴 및 상품 검색', en: 'Live restaurant admin · bilingual menu catalog and item search' } },
     gallery: [
+      { src: 'assets/projects/posboss-live-guest-category.webp', kind: 'portrait', caption: { ko: '운영 중인 고객 메뉴 · 카테고리 선택 및 실시간 상품 목록', en: 'Live guest menu · category filtering and current catalog' }, alt: { ko: 'PosBoss 고객 메뉴의 패스트푸드 카테고리', en: 'PosBoss guest Fast Food category' } },
+      { src: 'assets/projects/posboss-live-guest-detail.webp', kind: 'portrait', caption: { ko: '운영 중인 상품 상세 · 추가 옵션과 수량 선택', en: 'Live product detail · add-ons and quantity selection' }, alt: { ko: '버거 상품 상세와 추가 옵션 선택 인터페이스', en: 'Burger product detail and add-on selection interface' } },
+      { src: 'assets/projects/posboss-live-guest-catalog.webp', kind: 'portrait', caption: { ko: '운영 중인 고객 메뉴 · 인기 상품 및 품절 상태 표시', en: 'Live guest menu · popular items and availability' }, alt: { ko: 'PosBoss 고객 상품 목록 및 품절 표시', en: 'PosBoss customer catalog with availability state' } },
       { src: 'assets/projects/posboss-staff-floor.webp', kind: 'portrait', caption: { ko: '직원용 매장 테이블 배치 및 주문 진입 화면 · 기존 공개 데모', en: 'Staff floor plan and order entry · previously published demo' }, alt: { ko: 'PosBoss 직원용 테이블 배치 화면', en: 'PosBoss staff floor-plan interface' } },
-      { src: 'assets/projects/posboss-guest-menu.webp', kind: 'portrait', caption: { ko: '고객용 QR 메뉴 및 카테고리 탐색 · 기존 공개 데모', en: 'Guest QR menu and category navigation · previously published demo' }, alt: { ko: 'PosBoss QR 고객 주문 메뉴', en: 'PosBoss guest QR ordering menu' } }
+      { src: 'assets/projects/posboss-live-admin-categories.webp', kind: 'landscape', caption: { ko: '운영 중인 관리자 화면 · 다국어 메뉴 그룹 관리', en: 'Live restaurant admin · bilingual category management' }, alt: { ko: 'PosBoss 다국어 메뉴 카테고리 관리 화면', en: 'PosBoss bilingual category administration' } },
+      { src: 'assets/projects/posboss-owner-redacted.webp', kind: 'landscape', caption: { ko: '기존 공개 관리자 주문 관리 화면 · 운영 값 가림 처리', en: 'Previously published order management · operational values redacted' }, alt: { ko: '관리자 주문 관리 화면 · 운영 데이터 가림 처리', en: 'PosBoss order management, operational values redacted' } }
     ],
+    links: [{ label: { ko: 'Big Brothers Burger 운영 중인 고객 메뉴', en: 'Open the live Big Brothers Burger guest menu' }, url: 'https://bigbrothers.uz/menu/' }],
     detail: {
       problem: {
         ko: '기존 PC와 프린터를 사용하는 식당에 인터넷 장애 중에도 주문을 처리할 수 있는 시스템이 필요했습니다.',
@@ -71,12 +76,12 @@ window.portfolioProjects = [
         en: 'Deployed a Bun/NestJS and SQLite server on the restaurant network, connecting staff, manager and guest PWAs. Built real-time Socket.IO updates, ESC/POS printer discovery and error handling, Windows TCP connection deadlines, a Windows installer and a MongoDB-backed cloud licensing service. Published engineering evidence also documents KSNET card-approval integration.'
       },
       result: {
-        ko: '초기 QR 주문 POS를 실제 식당에 도입하여 초기 몇 달간 6,000건 이상의 주문을 처리했습니다(자체 집계). 후속 PosBoss는 기존 매장 PC와 LAN 프린터를 활용하는 배포 모델을 제공합니다.',
-        en: 'The initial QR POS deployment served a real restaurant and handled more than 6,000 orders in its first months (self-reported). The rebuilt PosBoss supports deployment on existing store PCs and LAN printers.'
+        ko: '초기 QR 주문 POS는 실제 식당에서 초기 몇 달간 6,000건 이상의 주문을 처리했습니다(자체 집계). Big Brothers Burger의 현재 공개 메뉴, 상품 상세와 옵션 화면, 관리자 메뉴 및 카테고리 관리와 매장 테이블 배치 화면을 확인했습니다. 후속 PosBoss는 기존 매장 PC와 LAN 프린터를 활용하는 배포 모델을 제공합니다.',
+        en: 'The initial QR POS deployment handled more than 6,000 orders in its first months (self-reported). At Big Brothers Burger, verified the current public menu, product-detail options, authenticated menu and category management, and the restaurant floor view. The rebuilt PosBoss supports deployment on existing store PCs and LAN printers.'
       },
       limit: {
-        ko: '누적 주문 수는 초기 버전 자체 집계입니다. 공개 화면은 기존 제품 기록이며 주문 번호와 운영 수치를 가렸습니다.',
-        en: 'The order count belongs to the initial deployment and is self-reported. The interface images come from previously published product evidence; operational order values are redacted.'
+        ko: '누적 주문 수는 초기 도입 자체 집계입니다. 현재 운영 화면은 읽기 전용 확인을 통해 캡처했으며 기존 직원 및 관리자 주문 화면은 기존 공개 기록입니다. 주문 및 결제 테스트는 실시하지 않았습니다.',
+        en: 'The order count is self-reported from the initial deployment. Current guest and management screens were captured during read-only verification. Historical staff and order-management screens are labeled; order and payment submission were outside this check.'
       }
     }
   },
