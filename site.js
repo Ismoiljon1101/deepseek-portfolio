@@ -5,7 +5,7 @@
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
   const hashAliases = { more: "projects.html", stack: "#experience", how: "#experience" };
-  const featuredIds = ["milana", "posboss", "pasarhalal"];
+  const featuredIds = ["milana", "posboss", "medaccess", "fishlinic"];
   const staticCopy = Array.from(document.querySelectorAll("[data-en]")).map(element => ({element, ko: element.textContent, en: element.dataset.en}));
   const staticAttributes = [
     ["data-en-href", "href", "enHref"],
@@ -22,6 +22,7 @@
 
   let language = savedLanguage();
   let activeFilter = "all";
+  let activeShowcase = "posboss";
 
   const labels = {
     details: {ko: "구현 사례 보기", en: "View case study"},
@@ -36,8 +37,7 @@
     projects: {ko: "개 프로젝트", en: " projects"},
     noResults: {ko: "일치하는 프로젝트가 없습니다. 다른 검색어 또는 분류를 선택하세요.", en: "No projects match. Try a different search or category."},
     notFound: {ko: "프로젝트를 찾을 수 없습니다.", en: "Project not found."},
-    diagramCaption: {ko: "제조 ERP · 구조 개요", en: "Manufacturing ERP · simplified architecture"},
-    diagramNote: {ko: "기존 API 계약 유지 · 안전한 트랜잭션", en: "Preserved API contracts · safe transactions"},
+    showcaseLink: {ko: "보기 ↗", en: "View ↗"},
     previous: {ko: "← 이전 프로젝트", en: "← Previous project"},
     next: {ko: "다음 프로젝트 →", en: "Next project →"}
   };
@@ -47,18 +47,20 @@
   const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
   const projectUrl = id => "work.html?id=" + encodeURIComponent(id);
 
-  function visual(p) {
-    if (p.id === "milana") {
-      const nodes = language === "ko" ? ["API", "서비스", "DB"] : ["API", "Service", "DB"];
-      return '<div class="project-visual diagram" role="img" aria-label="' + escape(label("diagramCaption")) + '">' +
-        '<span class="diagram-caption">' + escape(label("diagramCaption")) + '</span><div class="diagram-flow">' +
+  function visual(p, eager = false) {
+    if (p.flow) {
+      const nodes = p.flow.nodes.map(node => local(node));
+      const caption = local(p.flow.caption);
+      const note = local(p.flow.note);
+      return '<div class="project-visual diagram" role="img" aria-label="' + escape([caption, nodes.join(" → "), note].join(". ")) + '">' +
+        '<span class="diagram-caption">' + escape(caption) + '</span><div class="diagram-flow">' +
         nodes.map(node => '<span>' + escape(node) + '</span>').join('<b aria-hidden="true">→</b>') +
-        '</div><span class="diagram-note">' + escape(label("diagramNote")) + '</span></div>';
+        '</div><span class="diagram-note">' + escape(note) + '</span></div>';
     }
     if (p.image) {
       let portrait = p.image.kind === "portrait";
       return '<div class="project-visual ' + (portrait ? "portrait" : "landscape") + '"><img src="' +
-        escape(p.image.src) + '" alt="' + escape(local(p.image.alt)) + '" loading="lazy" decoding="async"></div>';
+        escape(p.image.src) + '" alt="' + escape(local(p.image.alt)) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div>';
     }
     if (p.metric) {
       return '<div class="project-visual metric-visual"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>';
@@ -75,9 +77,9 @@
   }
 
   function card(p, featured = false) {
-    const artwork = featured || p.image || p.id === "milana" ? visual(p) : "";
+    const artwork = featured || p.image || p.flow ? visual(p) : "";
     const linkText = featured ? label("details") : label("detailsCompact");
-    return '<article class="project-card ' + (artwork ? "with-visual" : "") + '">' + artwork +
+    return '<article class="project-card ' + (artwork ? "with-visual" : "") + '" data-project="' + escape(p.id) + '">' + artwork +
       '<div class="project-body"><p class="project-status">' + escape(local(p.status)) + '</p>' +
       '<h3 class="project-title"><a href="' + projectUrl(p.id) + '">' + escape(p.title) + '</a></h3>' +
       '<p class="project-desc">' + escape(local(p.summary)) + '</p>' + metric(p) +
@@ -89,6 +91,27 @@
     const target = document.getElementById("featured");
     if (!target) return;
     target.innerHTML = featuredIds.map(id => projects.find(project => project.id === id)).filter(Boolean).map(project => card(project, true)).join("");
+    const count = document.getElementById("project-count");
+    if (count) count.textContent = projects.length;
+    renderShowcase();
+  }
+
+  function renderShowcase(animate = false) {
+    const preview = document.getElementById("showcase-preview");
+    const project = projects.find(item => item.id === activeShowcase);
+    if (!preview || !project) return;
+    document.querySelectorAll("[data-showcase]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.showcase === project.id)));
+    document.querySelectorAll("[data-route]").forEach(path => {
+      const selected = path.dataset.route === project.id;
+      path.classList.toggle("is-selected", selected);
+      if (selected && path.nextElementSibling?.matches("[data-route]")) {
+        path.parentElement.insertBefore(path, path.parentElement.querySelector("circle"));
+      }
+    });
+    const evidence = project.metric ? project.metric.value + " · " + local(project.metric) : local(project.status);
+    preview.innerHTML = '<div class="showcase-media' + (animate ? ' showcase-enter' : '') + '">' + visual(project, true) + '</div>' +
+      '<div class="showcase-caption"><div><h3>' + escape(project.title) + '</h3><p>' + escape(evidence) + '</p></div>' +
+      '<a href="' + projectUrl(project.id) + '" aria-label="' + escape(project.title + " — " + label("details")) + '">' + escape(label("showcaseLink")) + '</a></div>';
   }
 
   function renderArchive() {
@@ -123,7 +146,7 @@
     const p = projects[index];
     const detail = p.detail || {};
     const artwork = visual(p);
-    const metricInArtwork = !p.image && p.id !== "milana" && p.metric;
+    const metricInArtwork = !p.image && !p.flow && p.metric;
     const links = (p.links || []).map(item => '<a class="button button-outline" href="' + escape(item.url) + '">' + escape(local(item.label)) + ' ↗</a>').join("");
     const previous = projects[index - 1];
     const next = projects[index + 1];
@@ -156,6 +179,11 @@
   }
 
   document.querySelectorAll("[data-locale]").forEach(button => button.addEventListener("click", () => applyLanguage(button.dataset.locale)));
+  document.querySelectorAll("[data-showcase]").forEach(button => button.addEventListener("click", () => {
+    if (button.dataset.showcase === activeShowcase) return;
+    activeShowcase = button.dataset.showcase;
+    renderShowcase(true);
+  }));
   document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
     renderArchive();
@@ -178,4 +206,14 @@
     }
   }
   applyLanguage(language);
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("reveal-once");
+        observer.unobserve(entry.target);
+      });
+    }, {threshold: 0.15});
+    document.querySelectorAll(".featured-grid .project-card, .explore-row, .experience, .contact-panel").forEach(element => observer.observe(element));
+  }
 })();

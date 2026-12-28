@@ -6,11 +6,11 @@ Live site: https://ismoiljon1101.github.io/deepseek-portfolio/
 
 ## Structure
 
-- `index.html` introduces the candidate, three featured projects, career timeline, skills and contact.
+- `index.html` introduces the candidate, an interactive five-system project explorer, four featured projects, career timeline, skills and contact.
 - `projects.html` provides the full project gallery with category and search filtering.
 - `work.html?id=...` displays a shareable case study. Cases distinguish verified achievements, scope and project maturity.
 - `project-catalog.js` contains bilingual project descriptions, public proof links, actual screenshots and verified metrics.
-- `site.js` handles Korean/English localization, responsive project views and legacy project-link redirects.
+- `site.js` handles Korean/English localization, project explorer selection, one-time section reveals, responsive project views and legacy project-link redirects.
 - `styles.css` contains visual tokens, desktop/mobile layouts, focus states, reduced-motion and print styles.
 
 The résumé buttons point to the already published bilingual v4 résumé PDFs on the separate portfolio-deck repository. The portfolio PDF links point to its confirmed v6 release. Older portfolio/application PDFs remain historical assets and are not linked in the redesigned navigation.
@@ -26,6 +26,15 @@ Research references:
 - [Rauno Freiberg](https://rauno.me/), [Anthony Fu](https://antfu.me/projects), [Lee Dongwook](https://jojoldu.github.io/), and [Jo Hyunwoo](https://2jang.dev/): direct identity, clear project groupings and compact career summaries.
 - [Pretendard](https://github.com/orioncactus/pretendard) and [W3C Korean layout requirements](https://www.w3.org/TR/klreq/): readable Hangul/Latin hierarchy with deliberate wrapping.
 - [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [target-size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html): responsive layouts, keyboard access and comfortable controls.
+
+## Systems in Motion — second design pass
+
+The second research pass compared motion-led developer portfolios and Korean editorial design, then reviewed the 36 public repositories by product and maturity. The homepage uses a dark typographic introduction with a signal-orange, keyboard-operable system selector, followed by a warm-paper project index. The archive now contains 21 project groups, including three additional early projects. The diagrams illustrate documented component flows; screenshots come from existing published product assets. The opening motion is brief, and interaction follows the operating system's reduced-motion preference.
+
+- [Stefan Vitasović's portfolio case study](https://tympanus.net/codrops/2025/03/05/case-study-stefan-vitasovic-portfolio-2025/) and [Joffrey Spitzer's motion case study](https://tympanus.net/codrops/2026/02/18/joffrey-spitzer-portfolio-a-minimalist-astro-gsap-build-with-reveals-flip-transitions-and-subtle-motion/): typographic motion, strong composition and precise reveals.
+- [Studio fnt](https://studiofnt.com/) and [E Roon Kang's Typojanchi work](https://eroonkang.com/feature/typojanchi-2015): editorial composition and meaningful graphic navigation.
+- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [web.dev animation performance](https://web.dev/articles/animations-overview): expressive display typography and efficient motion with transforms and opacity.
+- [WCAG animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html): honor reduced-motion preferences.
 
 ## Maintain
 

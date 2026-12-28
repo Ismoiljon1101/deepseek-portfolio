@@ -6,12 +6,12 @@
   <meta name="description" content="이스모일존 마샤리포프 — 서울에서 제조 ERP, B2B SaaS, 풀스택 소프트웨어를 개발하는 엔지니어. 대표 프로젝트, 경력, 이력서.">
   <meta property="og:title" content="Ismoiljon Masharipov — Backend & Full-Stack Engineer">
   <meta property="og:description" content="Selected work in manufacturing ERP, restaurant systems, commerce and applied AI.">
-  <meta name="theme-color" content="#f5f4ed">
+  <meta name="theme-color" content="#131311">
   <title>이스모일존 마샤리포프 · 백엔드 & 풀스택 개발자</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="project-catalog.js"></script>
   <script defer src="site.js"></script>
@@ -39,6 +39,7 @@
     </div>
   </header>
   <main id="main">
+    <div class="hero-shell">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="identity">
@@ -48,60 +49,75 @@
             <p class="muted small" data-en="Backend & full-stack engineer · Seoul">백엔드 · 풀스택 개발자 · 서울</p>
           </div>
         </div>
-        <h1 id="hero-title" data-en="Software built for real operations.">실제 운영을 위한<br class="ko-break"> 소프트웨어.</h1>
-        <p class="hero-lead" data-en="I develop manufacturing ERP, B2B SaaS and products that work in real operational environments.">제조 ERP와 B2B SaaS, 실제 운영 환경에서 동작하는 제품을 개발합니다.</p>
+        <h1 id="hero-title"><span class="headline-line"><span data-en="Systems">시스템을</span></span><span class="headline-line headline-accent"><span data-en="in motion.">움직이다.</span></span></h1>
+        <p class="hero-lead" data-en="I build manufacturing ERP, offline-first commerce, applied AI and connected systems — from backend to product interface.">제조 ERP, 오프라인 우선 커머스, 응용 AI와 IoT 시스템을 백엔드부터 제품 화면까지 구현합니다.</p>
         <p class="hero-meta" data-en="4+ years hands-on engineering · 5 years 6 months total career including teaching">실무 개발 4년 이상 · 교육 포함 총 경력 5년 6개월</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#work" data-en="View selected work ↘">대표 프로젝트 보기 ↘</a>
           <a class="button button-outline" href="mailto:career@ismaildev.uz" data-en="Get in touch">연락하기</a>
         </div>
       </div>
-      <figure class="hero-visual">
-        <div class="hero-visual-header">
-          <span class="live-dot"></span>
-          <span data-en="Selected product interfaces">대표 제품 화면</span>
-          <span class="visual-label" data-en="Software & IoT">소프트웨어 · IoT</span>
+      <section class="system-switchboard" aria-labelledby="switchboard-title">
+        <div class="switchboard-heading">
+          <h2 id="switchboard-title" data-en="Explore my systems">개발 시스템 둘러보기</h2>
+          <a href="projects.html" data-en="Full index ↗">전체 목록 ↗</a>
         </div>
-        <div class="hero-image">
-          <img src="assets/pos-hero.jpg" width="1600" height="744" alt="PosBoss 주문 관리 화면" data-en-alt="PosBoss order-management interface" fetchpriority="high">
-          <img src="assets/fish-mobile.jpg" width="720" height="1294" alt="Fishlinic 수질 모니터링 앱" data-en-alt="Fishlinic water-monitoring app" decoding="async">
+        <div class="switchboard-body">
+          <div class="system-select" role="group" aria-label="시스템 선택" data-en-aria="Select a system">
+            <button type="button" data-showcase="milana" aria-pressed="false" aria-controls="showcase-preview"><b>ERP</b><span data-en="Manufacturing">제조</span></button>
+            <button type="button" data-showcase="posboss" aria-pressed="true" aria-controls="showcase-preview"><b>POS</b><span data-en="Commerce">매장</span></button>
+            <button type="button" data-showcase="medaccess" aria-pressed="false" aria-controls="showcase-preview"><b>AI</b><span data-en="Healthcare">헬스케어</span></button>
+            <button type="button" data-showcase="fishlinic" aria-pressed="false" aria-controls="showcase-preview"><b>IoT</b><span data-en="Devices">센서 · 제어</span></button>
+            <button type="button" data-showcase="url-checker" aria-pressed="false" aria-controls="showcase-preview"><b>TOOLS</b><span data-en="Engineering">개발 도구</span></button>
+          </div>
+          <svg class="signal-rail" viewBox="0 0 64 250" preserveAspectRatio="none" aria-hidden="true">
+            <path data-route="milana" pathLength="1" d="M0 25 H16 V125 H64"/>
+            <path data-route="posboss" pathLength="1" d="M0 75 H24 V125 H64" class="is-selected"/>
+            <path data-route="medaccess" pathLength="1" d="M0 125 H64"/>
+            <path data-route="fishlinic" pathLength="1" d="M0 175 H24 V125 H64"/>
+            <path data-route="url-checker" pathLength="1" d="M0 225 H16 V125 H64"/>
+            <circle cx="62" cy="125" r="3"/>
+          </svg>
+          <div class="showcase-preview" id="showcase-preview" aria-live="polite">
+            <div class="showcase-media"><div class="project-visual landscape"><img src="assets/pos-hero.jpg" width="1600" height="1000" alt="PosBoss 매장 POS 제품 화면" fetchpriority="high"></div></div>
+            <div class="showcase-caption"><div><h3>PosBoss</h3><p>6,000+ · 초기 버전 누적 주문 (자체 집계)</p></div><a href="work.html?id=posboss" data-en="View ↗">보기 ↗</a></div>
+          </div>
         </div>
-        <div class="hero-visual-footer">
-          <span>PosBoss · Fishlinic</span>
-          <a href="projects.html" data-en="Project gallery →">프로젝트 갤러리 →</a>
-        </div>
-      </figure>
+      </section>
     </section>
     <section class="proof-strip wrap" aria-label="주요 성과" data-en-aria="Selected results">
       <div class="proof-item">
-        <strong>6</strong>
-        <div><b data-en="ERP domains">ERP 업무 영역</b><span data-en="Milana Premium · current role">Milana Premium · 현재 담당</span></div>
+        <strong id="project-count">21</strong>
+        <div><b data-en="Project groups">프로젝트 그룹</b><span data-en="Software · AI · systems">소프트웨어 · AI · 시스템</span></div>
       </div>
       <div class="proof-item">
         <strong>712</strong>
         <div><b data-en="Regression cases verified">회귀 테스트 검증</b><span data-en="Contract-preserving ERP refactor">기존 계약 유지 리팩터링</span></div>
       </div>
       <div class="proof-item">
-        <strong>200→50<span>ms</span></strong>
-        <div><b data-en="SaaS API response">SaaS API 응답 시간</b><span data-en="Braintrust · caching and SQL">Braintrust · 캐시 및 SQL 개선</span></div>
+        <strong>80/80</strong>
+        <div><b data-en="Agent unit tests">AI 에이전트 테스트</b><span data-en="Sunnystep · fixture-based prototype">Sunnystep · 모의 데이터 프로토타입</span></div>
       </div>
     </section>
+    </div>
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <div>
-          <h2 id="work-title" data-en="Selected work">대표 프로젝트</h2>
-          <p data-en="Production systems, a restaurant product and a paid client project.">실무 ERP, 매장용 제품, 유료 고객 프로젝트.</p>
+          <h2 id="work-title" data-en="Selected systems.">대표 시스템.</h2>
+          <p data-en="Manufacturing, local-first commerce, healthcare AI and connected devices.">제조, 로컬 퍼스트 커머스, 헬스케어 AI, 연결형 기기.</p>
         </div>
         <a class="text-link" href="projects.html" data-en="All projects ↗">전체 프로젝트 ↗</a>
       </div>
       <div class="featured-grid" id="featured">
-        <noscript><p>대표 프로젝트: <a href="work.html?id=milana">Milana ERP</a> · <a href="work.html?id=posboss">PosBoss</a> · <a href="work.html?id=pasarhalal">PasarHalal Korea</a>. <a href="https://github.com/Ismoiljon1101">GitHub</a></p></noscript>
+        <noscript><p><a href="work.html?id=milana">Milana ERP</a> · <a href="work.html?id=posboss">PosBoss</a> · <a href="work.html?id=medaccess">MedAccess AI</a> · <a href="work.html?id=fishlinic">Fishlinic</a> · <a href="https://github.com/Ismoiljon1101">GitHub</a></p></noscript>
       </div>
       <div class="explore-row">
-        <div><span class="mini-label" data-en="Applied AI & tooling">응용 AI · 개발 도구</span><strong data-en="Explore more work">다른 프로젝트 보기</strong></div>
-        <a href="work.html?id=medaccess">MedAccess AI <span>↗</span></a>
-        <a href="work.html?id=fishlinic">Fishlinic <span>↗</span></a>
-        <a href="work.html?id=sunnystep">Sunnystep <span>↗</span></a>
+        <div><strong data-en="More systems">다른 시스템</strong><a href="projects.html" class="text-link" data-en="Full project index ↗">전체 프로젝트 ↗</a></div>
+        <a href="work.html?id=pasarhalal">PasarHalal <span>↗</span></a>
+        <a href="work.html?id=sunnystep">Sunnystep Agent <span>↗</span></a>
+        <a href="work.html?id=url-checker">Async URL Checker <span>↗</span></a>
+        <a href="work.html?id=siteguard">SiteGuard <span>↗</span></a>
+        <a href="work.html?id=home-vps">Home VPS <span>↗</span></a>
       </div>
     </section>
     <section class="section wrap experience" id="experience" aria-labelledby="experience-title">

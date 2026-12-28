@@ -10,6 +10,11 @@ window.portfolioProjects = [
     },
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'NestJS', 'RabbitMQ', 'Expo'],
     metric: { value: '712', ko: 'ERP 회귀 테스트 통과', en: 'ERP regression cases passed' },
+    flow: {
+      caption: { ko: '제조 ERP · 구조 개요', en: 'Manufacturing ERP · simplified architecture' },
+      nodes: ['API', { ko: '도메인 서비스', en: 'Domain service' }, 'PostgreSQL'],
+      note: { ko: '기존 API 계약 유지 · 안전한 트랜잭션', en: 'Preserved API contracts · safe transactions' }
+    },
     detail: {
       problem: {
         ko: '제조 업무가 하나의 ERP에 복잡하게 얽혀 있어 재고 및 청구의 동시성 문제와 기존 API 계약을 함께 다뤄야 했습니다.',
@@ -97,7 +102,7 @@ window.portfolioProjects = [
       en: 'Clinical decision-support research prototype combining voice queries, clinical document retrieval and local image inference.'
     },
     stack: ['Python', 'FastAPI', 'React', 'Express', 'BM25', 'ONNX', 'OpenRouter'],
-    metric: { value: '96.6%', ko: '피부 병변 1,511장 top-3 정확도', en: 'Top-3 accuracy on 1,511 skin images' },
+    metric: { value: '96.6%', ko: '피부 병변 1,511장 오프라인 top-3', en: 'Offline top-3 accuracy on 1,511 skin images' },
     image: { src: 'assets/med-hero.jpg', alt: { ko: 'MedAccess AI 연구용 데모 화면', en: 'MedAccess AI research demo interface' }, kind: 'landscape' },
     links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/MedAccess-AI' }],
     detail: {
@@ -162,9 +167,15 @@ window.portfolioProjects = [
     },
     stack: ['TypeScript', 'AI SDK 5', 'OpenRouter', 'Zod', 'Vitest'],
     metric: { value: '80/80', ko: '유닛 테스트 통과', en: 'Unit tests passed' },
+    flow: {
+      caption: { ko: '고객 지원 에이전트 · 처리 흐름', en: 'Support agent · simplified workflow' },
+      nodes: [{ ko: '지원 요청', en: 'Ticket' }, { ko: '정책·도구 검증', en: 'Guarded tools' }, { ko: '답변·인계', en: 'Reply / handoff' }],
+      note: { ko: '모의 주문 데이터 · 권한 및 정책 검사', en: 'Fixture orders · authorization and policy checks' }
+    },
     links: [
       { label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/sunnystep-support-agent' },
-      { label: { ko: '검증 기록', en: 'Test evidence' }, url: 'https://github.com/Ismoiljon1101/sunnystep-support-agent/blob/main/TODO.md' }
+      { label: { ko: '검증 기록', en: 'Test evidence' }, url: 'https://github.com/Ismoiljon1101/sunnystep-support-agent/blob/main/TODO.md' },
+      { label: { ko: 'CI 테스트', en: 'CI test run' }, url: 'https://github.com/Ismoiljon1101/sunnystep-support-agent/actions/runs/31092101194' }
     ],
     detail: {
       problem: {
@@ -196,7 +207,11 @@ window.portfolioProjects = [
       { label: { ko: '백엔드', en: 'Backend' }, url: 'https://github.com/Ismoiljon1101/TableTap-AI-BE' },
       { label: { ko: '웹 PWA', en: 'Web PWA' }, url: 'https://github.com/Ismoiljon1101/Table_tab_PWA' },
       { label: { ko: '모바일', en: 'Mobile' }, url: 'https://github.com/Ismoiljon1101/TableTap-AI-mobile' }
-    ]
+    ],
+    detail: {
+      approach: { ko: '메뉴 옵션, 주문 번호, 주문 생성 및 실시간 상태를 NestJS API와 웹·모바일 클라이언트로 구현했습니다.', en: 'Implemented menu modifiers, order numbering, order creation and real-time status across a NestJS API and web/mobile clients.' },
+      limit: { ko: '프린터 출력은 소프트웨어 시뮬레이션입니다. 실제 프린터 연동과 운영은 검증하지 않았습니다.', en: 'Printer output is simulated. Physical printer integration and production operation remain unverified.' }
+    }
   },
   {
     id: 'allergy',
@@ -265,10 +280,10 @@ window.portfolioProjects = [
     id: 'memo-ai',
     title: 'Memo AI',
     category: 'software',
-    status: { ko: '제품 소개 웹사이트', en: 'Product landing page' },
+    status: { ko: 'HackSeoul · 제품 소개 웹사이트', en: 'HackSeoul · product landing page' },
     summary: { ko: '제품 소개용 반응형 랜딩 페이지와 컨테이너 상태 확인 구성을 구현했습니다.', en: 'Responsive product landing page with container health-check configuration.' },
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Motion', 'Docker'],
-    links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/memo-ai_landing-page' }]
+    links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/memo-ai_landing-page' }, { label: { ko: '해커톤 프로젝트', en: 'Hackathon project' }, url: 'https://github.com/Ismoiljon1101/Angel_hack-hackseoul' }]
   },
   {
     id: 'url-checker',
@@ -277,7 +292,23 @@ window.portfolioProjects = [
     status: { ko: '개발 도구 · 비동기 처리', en: 'Developer tool · async processing' },
     summary: { ko: 'URL 일괄 상태 검사에 동시 요청, 진행률 조회 및 작업 취소 기능을 제공하는 도구입니다.', en: 'Batch URL status checker with concurrent requests, progress polling and cancellation.' },
     stack: ['NestJS', 'React', 'Zustand', 'Docker'],
-    links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/async-url-checker' }]
+    metric: { value: '34', ko: '문서화된 백엔드 테스트', en: 'Documented backend tests' },
+    flow: {
+      caption: { ko: '비동기 URL 검사 · 처리 흐름', en: 'Async URL checker · request flow' },
+      nodes: [{ ko: 'URL 목록', en: 'URL batch' }, { ko: '동시 요청 5개', en: '5 workers' }, { ko: '결과', en: 'Results' }],
+      note: { ko: '진행률 조회 · 취소 · 조건부 GET', en: 'Progress polling · cancellation · conditional GET' }
+    },
+    links: [
+      { label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/async-url-checker' },
+      { label: { ko: 'CI 검증', en: 'CI run' }, url: 'https://github.com/Ismoiljon1101/async-url-checker/actions/runs/32262415886' },
+      { label: { ko: 'Docker 이미지 배포', en: 'Docker image publishing' }, url: 'https://github.com/Ismoiljon1101/async-url-checker/actions/runs/32262416562' }
+    ],
+    detail: {
+      problem: { ko: '많은 URL을 검사하면서 동시 요청 수를 제한하고 작업 진행 상태와 취소를 정확히 처리해야 했습니다.', en: 'A batch of URL checks needs a bounded concurrency level, consistent progress reporting and cancellation.' },
+      approach: { ko: 'NestJS 작업 서비스에 최대 5개 동시 HEAD 요청, 메모리 저장소 한도, 상태 전환, ETag 및 조건부 GET을 구현하고 React UI를 연결했습니다.', en: 'Implemented a maximum of five concurrent HEAD requests, memory bounds, job state transitions, ETags and conditional GET in NestJS, with a React interface.' },
+      result: { ko: '백엔드 테스트 34건을 문서화했으며 GitHub Actions 테스트 및 Docker 이미지 발행이 성공했습니다.', en: 'Documented 34 backend tests and verified successful GitHub Actions CI and Docker image publishing.' },
+      limit: { ko: 'HTTP 요청을 모사한 서비스 단위 테스트입니다. 대규모 운영 부하 결과는 공개하지 않습니다.', en: 'Service tests mock HTTP requests. Large-scale production load results are unpublished.' }
+    }
   },
   {
     id: 'home-vps',
@@ -286,6 +317,11 @@ window.portfolioProjects = [
     status: { ko: '개인 인프라 · 배포 자동화', en: 'Personal infrastructure · deployment automation' },
     summary: { ko: '공인 IP 없이 Cloudflare Tunnel과 Nginx를 이용해 개인 서버의 앱 배포 및 접근을 자동화합니다.', en: 'Automates application deployment and access on a personal server without a public IP using Cloudflare Tunnel and Nginx.' },
     stack: ['Linux', 'Cloudflare Tunnel', 'Nginx', 'PM2', 'Shell'],
+    flow: {
+      caption: { ko: '홈 서버 · 배포 구조', en: 'Home server · deployment architecture' },
+      nodes: ['Cloudflare Tunnel', 'Nginx', 'PM2 / apps'],
+      note: { ko: '개인 서버 · 공인 IP 없이 접근', en: 'Personal server · access without a public IP' }
+    },
     links: [{ label: { ko: '배포 자동화 저장소', en: 'Deployment automation repository' }, url: 'https://github.com/Ismoiljon1101/home_VPS_auto_deploy' }]
   },
   {
@@ -293,13 +329,13 @@ window.portfolioProjects = [
     title: 'SiteGuard',
     category: 'systems',
     status: { ko: '초기 IoT 소프트웨어 프로토타입', en: 'Early IoT software prototype' },
-    summary: { ko: 'ESP32 기반 스마트 안전모와 Java 데스크톱 사고 모니터링 도구의 소프트웨어 프로토타입입니다.', en: 'Software prototype for an ESP32 smart helmet and Java desktop incident monitor.' },
-    stack: ['ESP32', 'Java'],
-    links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/siteguard' }],
+    summary: { ko: '스마트 안전모를 위한 Java·SQLite 사고 관제 시뮬레이터입니다. 센서와 SOS 이벤트를 모사합니다.', en: 'Java and SQLite incident-monitoring simulator for a smart helmet, including simulated sensor and SOS events.' },
+    stack: ['Java 21', 'Swing', 'SQLite', 'ESP32 (planned)'],
+    links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/siteguard' }, { label: { ko: '빌드 및 테스트 CI', en: 'Build and test CI' }, url: 'https://github.com/Ismoiljon1101/siteguard/actions/runs/44233651196' }],
     detail: {
       problem: { ko: '현장 장비에서 사고 관련 정보를 수집하고 관제 화면에 표시하고자 했습니다.', en: 'Explored gathering incident information from field equipment for desktop monitoring.' },
-      approach: { ko: '임베디드 기기와 데스크톱 모니터링 소프트웨어를 설계했습니다.', en: 'Designed embedded-device and desktop monitoring components.' },
-      result: { ko: '초기 소프트웨어 프로토타입을 만들었습니다.', en: 'Implemented an early software prototype.' },
+      approach: { ko: 'Java Swing 대시보드, SQLite 저장소, 모의 센서 입력 및 SOS 사고 상태 관리를 구현했습니다.', en: 'Implemented Java Swing dashboard, SQLite storage, simulated sensor input and SOS incident state management.' },
+      result: { ko: '데스크톱 프로토타입과 빌드·테스트 CI 성공 기록을 공개했습니다.', en: 'Published the desktop prototype and its successful build/test CI run.' },
       limit: { ko: '하드웨어와 산업 현장 운영은 아직 검증하지 않았습니다.', en: 'Hardware and industrial field operation remain unvalidated.' }
     }
   },
@@ -311,5 +347,34 @@ window.portfolioProjects = [
     summary: { ko: 'Atomic Design과 기능 단위 구조를 활용해 반응형 로그인·대시보드 UI를 구현했습니다.', en: 'Responsive login and dashboard UI using atomic design and feature-based structure.' },
     stack: ['React', 'TypeScript', 'Vite', 'Zustand', 'Tailwind CSS'],
     links: [{ label: { ko: '공개 저장소', en: 'Public repository' }, url: 'https://github.com/Ismoiljon1101/superCode' }]
+  },
+  {
+    id: 'nestar',
+    title: 'Nestar',
+    category: 'software',
+    status: { ko: '부동산 UI 프로토타입', en: 'Real-estate UI prototype' },
+    summary: { ko: '부동산 매물, 중개인, 커뮤니티 화면을 구현한 Next.js 프론트엔드 프로토타입입니다.', en: 'Next.js frontend prototype with property listing, agent and community screens.' },
+    stack: ['Next.js', 'React', 'Apollo GraphQL', 'MUI', 'Sass'],
+    links: [{ label: { ko: '개발 브랜치', en: 'Development branch' }, url: 'https://github.com/Ismoiljon1101/nestart-demo/tree/develop' }],
+    detail: { limit: { ko: '일부 화면은 데모 데이터와 미완성 모바일 레이아웃을 사용합니다.', en: 'Some screens use demo data and unfinished mobile layouts.' } }
+  },
+  {
+    id: 'wdc-sensors',
+    title: 'WDC Sensors',
+    category: 'systems',
+    status: { ko: '초기 센서 대시보드 UI', en: 'Early sensor dashboard UI' },
+    summary: { ko: '센서 데이터 조회 및 시각화를 탐색한 HTML·Angular 대시보드 프로토타입입니다.', en: 'HTML and Angular dashboard prototype exploring sensor-data views and visualization.' },
+    stack: ['Angular', 'TypeScript', 'HTML', 'CSS'],
+    links: [{ label: { ko: 'Angular 브랜치', en: 'Angular branch' }, url: 'https://github.com/Ismoiljon1101/WDC_Sensors/tree/main-angular' }, { label: { ko: 'HTML 프로토타입', en: 'HTML prototype' }, url: 'https://github.com/Ismoiljon1101/WDC_Sensors/tree/main' }],
+    detail: { limit: { ko: '초기 UI와 차트 자리표시자를 포함하며 하드웨어 연동은 검증하지 않았습니다.', en: 'Early UI with chart placeholders; physical sensor integration remains unverified.' } }
+  },
+  {
+    id: 'announcement-maker',
+    title: 'MIT18 Announcement Maker',
+    category: 'software',
+    status: { ko: '초기 웹 유틸리티 · 보관됨', en: 'Early web utility · archived' },
+    summary: { ko: '회의 날짜와 참가자 정보를 입력해 공지문을 만드는 작은 웹 도구입니다.', en: 'Small browser utility for generating meeting announcements from dates and participant information.' },
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: [{ label: { ko: '보관된 저장소', en: 'Archived repository' }, url: 'https://github.com/Ismoiljon1101/MIT18-announcement-maker' }]
   }
 ];
