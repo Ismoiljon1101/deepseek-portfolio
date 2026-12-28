@@ -3,796 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>이스모일존 마샤리포프 · 풀스택·AI 엔지니어 포트폴리오</title>
-  <meta name="description" content="서울에서 일하는 풀스택·AI 엔지니어 이스모일존 마샤리포프. 패션 ERP·예측 플랫폼, 레스토랑 POS, 할랄 마켓, 임상 AI의 문제, 접근, 결과와 검증 수치.">
-  <meta property="og:title" content="이스모일존 마샤리포프 · 풀스택·AI 엔지니어">
-  <meta property="og:description" content="문제를 찾고, 끝까지 동작하게 만듭니다. 실무 시스템의 문제, 접근, 결과와 검증 수치를 담은 포트폴리오.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/me.jpg">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="이스모일존 마샤리포프 — 서울에서 제조 ERP, B2B SaaS, 풀스택 소프트웨어를 개발하는 엔지니어. 대표 프로젝트, 경력, 이력서.">
+  <meta property="og:title" content="Ismoiljon Masharipov — Backend & Full-Stack Engineer">
+  <meta property="og:description" content="Selected work in manufacturing ERP, restaurant systems, commerce and applied AI.">
+  <meta name="theme-color" content="#f5f4ed">
+  <title>이스모일존 마샤리포프 · 백엔드 & 풀스택 개발자</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="project-catalog.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#work" data-en="Skip to projects">대표 프로젝트로 건너뛰기</a>
-
-  <header class="top">
-    <div class="top-in">
-      <a class="brand" href="#top" aria-label="이스모일존 마샤리포프, 맨 위로">
-        <span class="brand-mark" aria-hidden="true">IM</span>
-        <span class="brand-name">ISMOILJON MASHARIPOV</span>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Ismoiljon Masharipov home">
+        <span class="brand-mark" aria-hidden="true">im<span>.</span></span>
+        <span class="brand-text">Ismoiljon<span> Masharipov</span></span>
       </a>
-      <nav class="nav" aria-label="주요 섹션">
+      <nav class="site-nav" aria-label="주요 메뉴" data-en-aria="Main navigation">
         <a href="#work" data-en="Work">프로젝트</a>
         <a href="#experience" data-en="Experience">경력</a>
-        <a href="#stack" data-en="Stack">역량</a>
-        <a href="#how" data-en="How I work">방식</a>
         <a href="#contact" data-en="Contact">연락</a>
       </nav>
-      <div class="top-tools">
-        <div class="lang" role="group" aria-label="언어 선택">
-          <button type="button" data-setlang="ko" aria-pressed="true">KO</button>
-          <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+      <div class="header-actions">
+        <div class="locale" role="group" aria-label="언어 선택" data-en-aria="Language">
+          <button type="button" data-locale="ko" aria-pressed="true">KO</button>
+          <button type="button" data-locale="en" aria-pressed="false">EN</button>
         </div>
-        <a class="pdf-top pdf-live" href="assets/portfolio_ko.pdf" data-en-href="assets/portfolio_en.pdf" aria-label="포트폴리오 PDF 다운로드">PDF</a>
+        <a class="button button-small button-dark" href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/ko.pdf" data-en-href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/en.pdf" data-en="Résumé ↗">이력서 ↗</a>
       </div>
     </div>
   </header>
-
-  <main>
+  <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-main">
-          <p class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span data-en="OPEN TO WORK · SEOUL">OPEN TO WORK · SEOUL</span>
-            <span class="slash">/</span>
-            <span data-en="D-10 · E-7 sponsorship needed after 2027.02">D-10 보유 · 2027.02 졸업 후 E-7 스폰서십 필요</span>
-          </p>
-          <h1 id="hero-title" data-en="Find the problem.&lt;br&gt;&lt;em&gt;Make it work&lt;/em&gt;, all the way through.">문제를 찾고,<br><em>끝까지 동작하게</em> 만듭니다.</h1>
-          <p class="lead" data-en="I built and ran a restaurant POS and a halal marketplace on my own. At MILANA, a fashion manufacturer, I own six ERP domains, a seven-service forecast platform, and an executive app. I answer for contracts, concurrency, and the test numbers behind them.">레스토랑 POS와 할랄 마켓을 혼자 만들어 운영했고, 패션 기업 MILANA에서 재고·주문 ERP 6개 도메인과 7-서비스 예측 플랫폼, 경영진 앱을 맡고 있습니다. 구현만이 아니라 계약, 동시성, 검증 숫자까지 책임집니다.</p>
-          <p class="hero-sub">
-            <span data-en="Seoul · Sejong University, Business Administration + Computer Engineering (graduating Feb 2027) · Korean KIIP Level 3 · English C1">서울 · 세종대학교 경영학·컴퓨터공학 복수전공 (2027.02 졸업 예정) · 한국어 KIIP 3급 · English C1</span>
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#work" data-en="See projects ↓">대표 프로젝트 보기 ↓</a>
-            <a class="btn" href="assets/resume_ko.pdf" data-en="Resume PDF">이력서 PDF</a>
-            <a class="btn" href="https://github.com/Ismoiljon1101" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-
-        <div class="hero-side" role="group" aria-label="핵심 수치">
-          <p class="side-kicker" data-en="10-SECOND EVIDENCE">10초 요약</p>
-          <dl class="stats">
-            <div class="stat">
-              <dt data-en="ERP domains owned">ERP 도메인 직접 소유</dt>
-              <dd><strong>6</strong><span data-en="catalog · purchasing · sales · inventory · planning · finance">catalog · purchasing · sales · inventory · planning · finance</span></dd>
-            </div>
-            <div class="stat">
-              <dt data-en="Regression cases passed">회귀 케이스 통과</dt>
-              <dd><strong>712</strong><span data-en="ERP refactor: 694 + 18 recovered, 0 skipped">ERP 리팩터링: 694 + 복구 18, skip 0</span></dd>
-            </div>
-            <div class="stat">
-              <dt data-en="MedAccess top-3 accuracy">MedAccess top-3 정확도</dt>
-              <dd><strong>96.6%</strong><span data-en="1,511 held-out images · top-1 74.2%">홀드아웃 이미지 1,511장 · top-1 74.2%</span></dd>
-            </div>
-            <div class="stat">
-              <dt data-en="Commits authored in MILANA ERP">MILANA ERP 작성 커밋</dt>
-              <dd><strong>939</strong><span data-en="Top author · 6 domains + shared DTOs, enums, types">팀 최다 · 6개 도메인 + 공유 DTO·enum·type</span></dd>
-            </div>
-          </dl>
-          <p class="side-note" data-en="As of 2026.12.24. Numbers come from repositories, ledgers, and test runs.">2026.12.24 기준. 저장소·문서·실행 결과에서 확인한 수치만 적었습니다.</p>
-        </div>
-      </div>
-      <div class="print-toc" aria-label="목차">
-        <div class="pt-head"><b data-en="Contents">목차</b><span>Ismoiljon Masharipov · 2026.12.24</span></div>
-        <ol>
-          <li><span>01</span><b data-en="MILANA Suite — ERP, forecast platform, executive app">MILANA Suite — ERP·예측 플랫폼·경영진 앱</b></li>
-          <li><span>02</span><b data-en="PosBoss — local-first restaurant POS">PosBoss — 로컬 퍼스트 레스토랑 POS</b></li>
-          <li><span>03</span><b data-en="PasarHalal Korea — multi-tenant halal market">PasarHalal Korea — 할랄 마켓 운영 플랫폼</b></li>
-          <li><span>04</span><b data-en="MedAccess AI — clinical copilot">MedAccess AI — 음성 우선 임상 코파일럿</b></li>
-          <li><span>05</span><b data-en="Fishlinic — autonomous aquarium">Fishlinic — 자율 수족관</b></li>
-          <li><span>06</span><b data-en="Allergy AI Companion — safety-first assistant">Allergy AI Companion — 알레르기 컴패니언</b></li>
-          <li><span>07</span><b data-en="More products and experience">그 외 제품·경력</b></li>
-          <li><span>08</span><b data-en="Stack, how I work, contact">기술 스택·일하는 방식·연락처</b></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">01</span>
-        <div>
-          <h2 id="work-title" data-en="Selected projects">대표 프로젝트</h2>
-          <p class="sec-desc" data-en="Problem, approach, result. Role, period, and team size come first. Every number was checked in the repository, a ledger, or a test run.">문제, 접근, 결과. 역할과 기간, 팀 규모를 먼저 밝힙니다. 수치는 저장소, 문서, 실행 결과에서 확인했습니다.</p>
-        </div>
-      </header>
-
-      <article class="case" id="milana">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 01</span><span data-en="Contract · MILANA Premium">실무 · MILANA PREMIUM</span><span data-en="2026.09 – present">2026.09 – 현재</span></p>
-          <h3>MILANA Suite <span data-en="An ERP that keeps stock correct, a seven-service forecast platform, an executive app">재고가 틀어지지 않는 ERP, 7-서비스 예측 플랫폼, 경영진 앱</span></h3>
-          <p class="case-lead" data-en="At MILANA Premium, an apparel manufacturer running three production plants, I work as a contract engineer. I own six ERP domains and built Stage 1 of the forecast platform plus the executive mobile app.">3개 공장을 돌리는 패션 기업 MILANA PREMIUM에서 계약 엔지니어로 일합니다. ERP 6개 도메인을 소유하고, 예측 플랫폼 Stage 1 수집 서비스와 경영진 앱을 만들었습니다.</p>
-          <div class="tags">
-            <span class="tag accent" data-en="Contract">계약</span>
-            <span class="tag" data-en="6 ERP domains">ERP 6개 도메인</span>
-            <span class="tag" data-en="939 commits">939 commits</span>
-            <span class="tag" data-en="3 production plants">3개 생산 공장</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="The ERP lived in one repository with 97 tables, 577 routes, and 1,303 fields. Six domains mixed DTO, enum, and schema boundaries. A purchase receipt retry could add stock twice, and concurrent invoice routes could bill one order twice. On top of it, the company needed a new platform that connected inventory, sales, competitors, and YouTube signals to forecasts.">ERP 한 저장소에 97개 테이블, 577개 라우트, 1,303개 필드가 있었습니다. 6개 도메인은 DTO·enum·스키마 경계가 섞여 있었고, 입고 재시도는 재고를 두 번 더할 수 있었으며 동시 인보이스는 한 주문을 두 번 청구할 수 있었습니다. 그 위에 재고·판매·경쟁사·유튜브 신호를 예측으로 연결하는 새 플랫폼이 필요했습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="Restructured six domains (catalog/BOM, purchasing, sales, inventory, planning, finance) into route → service → schema-owned persistence, and owned shared DTOs, enums, types, and bug triage. Moved code while matching 475 OpenAPI paths and 97 table DDLs so callers stayed intact. Made receiving replay-safe with a caller/order/payload receipt identity and locking, and fixed concurrent invoice and accessory-return races with lock/refetch. For the forecast platform I designed and built Stage 1: source grants, reviewed publications, and pinned-evidence replay over RabbitMQ. In the staff/sampling backend, a market observation moves through analysis and ranking to a signed manager decision and sample issuance, replay-safe on PostgreSQL 17. The executive app has 17 screens on Expo and React Native.">route → service → schema-owned persistence로 6개 도메인(catalog/BOM, purchasing, sales, inventory, planning, finance)을 재구성하고, 공유 DTO·enum·type과 버그 관리를 맡았습니다. 호출자 계약을 지키기 위해 OpenAPI 475개 경로와 97개 테이블 DDL을 대조하며 이동했습니다. 입고는 caller/order/payload 단위 receipt identity와 lock으로 replay-safe하게 만들었고, 동시 인보이스와 반품 허용량 경합은 lock/refetch로 막았습니다. 예측 플랫폼에서는 Stage 1 수집 서비스(권한 grant, 검토된 publication, RabbitMQ pin replay)를 설계·구현했습니다. staff/sampling 백엔드는 시장 관찰이 분석·추천·서명된 매니저 승인을 거쳐 샘플 발행으로 이어지고, PostgreSQL 17에서 승인과 발행 replay가 안전합니다. 경영진 앱은 Expo·React Native로 17개 화면을 구현했습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="712 regression cases passed (694 + 18 recovered from Windows temp-path errors, 0 skipped); 4,176 backend tests collect."><strong>712</strong>개 회귀 케이스 통과 (694 + Windows 경로 오류에서 복구한 18, skip 0). 백엔드 테스트 <strong>4,176</strong>개 수집.</li>
-                <li data-en="577 routes, 475 documented paths, and 97 table DDLs kept identical through the refactor.">리팩터링 전후 <strong>577</strong> 라우트, <strong>475</strong> 문서화 경로, <strong>97</strong> 테이블 DDL 동일성 유지.</li>
-                <li data-en="55 Linux deployment fault tests pass; automatic deployment worker installed and active on the backend host.">Linux 배포 fault 테스트 <strong>55</strong>개 통과. 자동 배포 워커를 백엔드 호스트에 설치해 가동.</li>
-                <li data-en="Forecast platform: 131 frontend tests and 128 focused backend fixture tests pass (12 infrastructure cases skipped, 0 failed). Stage 1 pilot accepted 2026.12.08; Stage 2 authorized.">예측 플랫폼: 프론트 <strong>131</strong>개, 백엔드 fixture <strong>128</strong>개 테스트 통과(인프라 의존 12건 skip, 실패 0). Stage 1 파일럿 승인(2026.12.08), Stage 2 착수.</li>
-                <li data-en="Factory Executive: 17 screens, 338 mobile tests passed; 26 CEO requirement areas normalized into 325 requirements and 21 constraints.">Factory Executive: <strong>17</strong>개 화면, 모바일 테스트 <strong>338</strong>개 통과. CEO 요구 26개 영역을 <strong>325</strong>개 요구사항과 <strong>21</strong>개 제약으로 정리.</li>
-                <li data-en="Milana CRM: local Docker development setup on Twenty v2.51 (Nx, Yarn 4, NestJS, PostgreSQL, Redis, GraphQL).">Milana CRM: Twenty v2.51 기반 로컬 Docker 개발 환경 구성(Nx, Yarn 4, NestJS, PostgreSQL, Redis, GraphQL).</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> FastAPI · Next.js · PostgreSQL · SQLAlchemy · Alembic · NestJS (Node 24) · Angular 21 · RabbitMQ · Expo · React Native · TypeScript · Docker</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>939</strong><span data-en="commits authored in ERP">ERP 작성 커밋</span></div>
-              <div class="metric"><strong>712</strong><span data-en="regression cases">회귀 케이스</span></div>
-              <div class="metric"><strong>0</strong><span data-en="skipped in refactor run">리팩터링 run skip</span></div>
-              <div class="metric"><strong>3</strong><span data-en="production plants">생산 공장</span></div>
-            </div>
-            <div class="diagram" role="group" aria-label="MILANA suite 구성">
-              <p class="dia-title" data-en="One client, four systems">한 고객사, 네 시스템</p>
-              <div class="dia-block">
-                <span class="dia-label" data-en="ERP · owned domains">ERP · 직접 소유 도메인</span>
-                <div class="chips">
-                  <span>catalog / BOM</span><span>purchasing</span><span>sales</span><span>inventory</span><span>planning</span><span>finance</span>
-                </div>
-                <p class="dia-note" data-en="Route → service → schema-owned persistence. Shared DTO, enums, types. Reviewer for production, packaging, fulfillment.">Route → service → schema-owned persistence. 공유 DTO·enum·type. production·packaging·fulfillment 리뷰어.</p>
-              </div>
-              <div class="dia-block">
-                <span class="dia-label" data-en="Forecast platform · 7 services">예측 플랫폼 · 7개 서비스</span>
-                <ol class="stages">
-                  <li class="on">01 <span data-en="Collect">수집</span></li>
-                  <li>02 <span data-en="Analyze">분석</span></li>
-                  <li>03 <span data-en="Predict">예측</span></li>
-                  <li>04 <span data-en="Suggest">추천</span></li>
-                  <li>05 <span data-en="Approve">승인</span></li>
-                  <li>06 <span data-en="Produce">생산</span></li>
-                  <li>07 <span data-en="Review">피드백</span></li>
-                </ol>
-                <p class="dia-note" data-en="Stage 1 built by me. Node 24 NestJS, Angular 21 workspace, RabbitMQ, PostgreSQL.">Stage 1은 직접 구현. Node 24 NestJS, Angular 21 워크스페이스, RabbitMQ, PostgreSQL.</p>
-              </div>
-              <div class="dia-block">
-                <span class="dia-label" data-en="Factory Executive · Expo">Factory Executive · Expo</span>
-                <p class="dia-note" data-en="17 screens for company directors. 338 mobile tests. 26 requirement areas, 325 requirements, 21 constraints.">경영진용 17개 화면. 모바일 테스트 338개. 요구 26개 영역, 325개 요구사항, 21개 제약.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="case" id="posboss">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 02</span><span data-en="Own product · Solo 100%">개인 제품 · SOLO 100%</span><span data-en="2026.06 – 07 · in use">2026.06 – 07 · 운영</span></p>
-          <h3>PosBoss <span data-en="A local-first restaurant POS on the PC the shop already owns">인터넷이 불안한 매장의 PC 한 대에서 돌아가는 로컬 레스토랑 POS</span></h3>
-          <p class="case-lead" data-en="Installed and running at a burger restaurant in Tashkent. Orders, kitchen, waiters, and customers work on the existing PC and LAN printer, with no new hardware, no cloud dependency, and no IT person.">타슈켄트의 버거 레스토랑에 설치해 운영한 POS. 새 하드웨어도, 클라우드도, IT 담당자도 없이 기존 PC와 LAN 프린터로 주문·주방·웨이터·고객 화면을 돌립니다.</p>
-          <div class="tags">
-            <span class="tag accent">Solo 100%</span>
-            <span class="tag">Bun + NestJS</span>
-            <span class="tag">bun:sqlite + Drizzle</span>
-            <span class="tag">3 PWAs</span>
-            <span class="tag" data-en="Windows installer">Windows 설치 파일</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="Cloud POS assumes the internet stays up and asks a small shop for new hardware and someone to run it. The restaurant already had a PC and a LAN printer. It had neither budget nor staff.">클라우드 POS는 인터넷이 항상 연결돼 있다고 가정하고, 작은 매장에 새 하드웨어와 운영 인력을 요구합니다. 매장에는 이미 PC와 LAN 프린터가 있었고, 예산도 사람도 없었습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="A local NestJS server on Bun serves three React PWAs (admin, waiter, customer) and stores orders in bun:sqlite through Drizzle. One NSIS installer registers an nssm Windows service, binds the licence to the Windows MachineGuid, and manages a 40-day trial plus 5-day grace with a 24-hour heartbeat to posboss-main. ESC/POS printers are scanned over LAN TCP with a 500 ms timeout; a failed print raises a toast on the waiter tablet instead of losing the ticket. Cloudflare Tunnel exposes the shop, and Mission Control on posboss-main manages restaurants, licences, and Telegram OTP.">Bun 위 NestJS 로컬 서버가 React PWA 3개(admin·waiter·customer)를 서빙하고 bun:sqlite + Drizzle에 주문을 저장합니다. NSIS 설치 파일 하나가 nssm Windows 서비스로 등록되고, Windows MachineGuid에 라이선스를 묶으며 24시간 heartbeat와 40일 체험+5일 유예를 관리합니다. ESC/POS 프린터는 LAN TCP 500ms 타임아웃으로 스캔하고, 출력 실패는 주문서가 사라지는 대신 waiter 태블릿 토스트로 알립니다. Cloudflare Tunnel로 외부 접근을 열고, posboss-main의 Mission Control이 매장·라이선스·Telegram OTP를 관리합니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="46 MB NSIS installer compressed from 220 MB; target is any Windows PC with 2 GB RAM."><strong>46MB</strong> NSIS 설치 파일(220MB에서 압축). 2GB RAM Windows PC를 목표.</li>
-                <li data-en="Bun uses about 25 MB RAM against Node’s 120 MB; the installer bundles bun.exe, so there is nothing to compile on site.">Bun 메모리 약 <strong>25MB</strong> (Node 약 120MB). bun.exe를 설치 파일에 번들해 매장에서 빌드할 것이 없음.</li>
-                <li data-en="Three PWAs, four surfaces (admin, waiter, customer, cloud dashboard), zero installs for staff or guests.">PWA <strong>3</strong>개, 화면 <strong>4</strong>개(admin·waiter·customer·cloud dashboard), 직원·고객 설치 0.</li>
-                <li data-en="500 ms printer scan timeout; print failures surface on the waiter tablet. Trial is 40 days plus 5 grace days, 24-hour heartbeat.">프린터 스캔 <strong>500ms</strong> 타임아웃, 실패 시 waiter 태블릿 알림. 체험 40일+유예 5일, 24시간 heartbeat.</li>
-                <li data-en="92 commits; posboss-main runs on Coolify/Pi5 with MongoDB Atlas.">커밋 92개. posboss-main은 Coolify/Pi5와 MongoDB Atlas에 배포.</li>
-                <li data-en="KSNET card payments and refunds integrated and confirmed with a live approval; ready to scale to multiple restaurants."><strong>결제 연동 완료</strong>: KSNET 카드 결제·환불을 연동해 실제 승인 거래로 확인, 여러 매장 확장 준비 완료.</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> Bun · NestJS · bun:sqlite · Drizzle ORM · React · Vite · Socket.IO · ESC/POS · NSIS · nssm · Cloudflare Tunnel · MongoDB Atlas</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>46MB</strong><span data-en="one installer">설치 파일 하나</span></div>
-              <div class="metric"><strong>25MB</strong><span data-en="Bun RAM vs 120MB Node">Bun 메모리 vs Node 120MB</span></div>
-              <div class="metric"><strong>500ms</strong><span data-en="printer scan timeout">프린터 스캔 타임아웃</span></div>
-              <div class="metric"><strong>3</strong><span data-en="PWAs in one server">PWA를 한 서버에서</span></div>
-            </div>
-            <figure class="fig">
-              <img src="assets/pos-hero.jpg" width="1600" height="1000" alt="PosBoss 관리자 화면" decoding="async">
-              <figcaption data-en="PosBoss admin surface. Served from the restaurant PC.">PosBoss 관리자 화면. 매장 PC에서 직접 서빙.</figcaption>
-            </figure>
-            <div class="shots">
-              <figure class="fig">
-                <img src="assets/pos-waiter.jpg" width="1400" height="875" alt="PosBoss 웨이터 PWA 화면" decoding="async">
-                <figcaption data-en="Waiter PWA on a phone or tablet.">웨이터 PWA. 휴대폰·태블릿.</figcaption>
-              </figure>
-              <figure class="fig">
-                <img src="assets/pos-terminal.jpg" width="1400" height="651" alt="PosBoss 주문 터미널 화면" decoding="async">
-                <figcaption data-en="Order terminal.">주문 터미널.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="case" id="pasarhalal">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 03</span><span data-en="First paid client · Solo 100%">첫 유료 고객 · SOLO 100%</span><span data-en="2026.07 – present · live">2026.07 – 현재 · 운영 중</span></p>
-          <h3>PasarHalal Korea <span data-en="One storefront for small shops that keep their own prices and stock">작은 가게들이 자기 가격과 재고를 지키며 함께 쓰는 할랄 마켓</span></h3>
-          <p class="case-lead" data-en="A NestJS and Next.js ecosystem that lets halal grocery shops in Korea share one storefront. Still live at pasarhalalkorea.com.">한국의 할랄 식료품 가게들이 하나의 스토어프론트를 공유할 수 있게 만든 NestJS + Next.js 생태계. 지금도 pasarhalalkorea.com에서 운영합니다.</p>
-          <div class="tags">
-            <span class="tag accent">Solo 100%</span>
-            <span class="tag">NestJS + MongoDB</span>
-            <span class="tag">Next.js 16</span>
-            <span class="tag" data-en="4 languages">4개 언어</span>
-            <span class="tag">PWA</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="Halal groceries were sold through small offline shops, so a customer wanting five things visited five places. Customers wanted one cart, but shops did not want to merge into one owner.">할랄 식료품은 작은 오프라인 가게 여러 곳에서 팔렸고, 고객은 다섯 가지를 사려고 다섯 곳을 가야 했습니다. 고객은 하나의 장바구니를 원했지만, 가게들이 하나로 합쳐지길 원하지는 않았습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="NestJS and Mongoose API (19 controllers, 93 route handlers, 16 schema files) with a Next.js 16 admin dashboard and a mobile-first PWA. Object-level multi-tenant authorisation scopes every order read by role and shop. Content fields carry four languages (EN, KR, ID, UZ). JWT and Passport for auth, global ValidationPipe with whitelist and forbidNonWhitelisted. A self-audit found and removed IDOR bugs in the favourite and user controllers. Order lists filter on indexed schema fields server-side and run countDocuments in parallel for an exact total.">NestJS·Mongoose API(컨트롤러 19개, 라우트 핸들러 93개, 스키마 16개), Next.js 16 관리자 대시보드, 모바일 우선 PWA. 주문 조회를 역할·가게 단위로 제한하는 객체 단위 멀티테넌트 권한. 콘텐츠 4개 언어(EN·KR·ID·UZ). JWT·Passport 인증, whitelist·forbidNonWhitelisted 전역 ValidationPipe. 자체 감사로 좋아요·사용자 컨트롤러의 IDOR를 찾아 제거했습니다. 주문 목록은 indexed schema field로 서버에서 필터링하고 countDocuments를 병행해 정확한 전체 개수를 반환합니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="93 route handlers, 19 controllers, 16 schema files; 333 commits including AI-agent collaboration.">라우트 핸들러 <strong>93</strong>, 컨트롤러 <strong>19</strong>, 스키마 <strong>16</strong>. AI 에이전트 협업을 포함한 커밋 <strong>333</strong>개.</li>
-                <li data-en="Four content languages on every field; PWA 41/41 tests passing.">모든 콘텐츠 필드에 <strong>4</strong>개 언어. PWA 테스트 <strong>41/41</strong> 통과.</li>
-                <li data-en="Two IDOR bugs fixed after shipping; order listing stopped loading all orders into memory.">출시 후 IDOR <strong>2</strong>건(좋아요·사용자) 수정. 주문 목록의 전체 메모리 로드 제거.</li>
-                <li data-en="First paid freelance client; still maintained in production.">첫 유료 프리랜스 고객. 출시 후 계속 유지보수 중.</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> NestJS · TypeScript · MongoDB · Mongoose · Next.js 16 · React · Tailwind CSS v4 · shadcn/ui · JWT · Zod · PWA · PM2 · Cloudflare</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>93</strong><span data-en="route handlers">라우트 핸들러</span></div>
-              <div class="metric"><strong>19</strong><span data-en="controllers">컨트롤러</span></div>
-              <div class="metric"><strong>41/41</strong><span data-en="PWA tests passing">PWA 테스트 통과</span></div>
-              <div class="metric"><strong>4</strong><span data-en="content languages">콘텐츠 언어</span></div>
-            </div>
-            <figure class="fig">
-              <img src="assets/pasar-admin.jpg" width="1600" height="1000" alt="PasarHalal Korea 관리자 대시보드" decoding="async">
-              <figcaption data-en="PasarHalal Korea admin dashboard, live at pasarhalalkorea.com.">PasarHalal Korea 관리자 대시보드. pasarhalalkorea.com에서 운영.</figcaption>
-            </figure>
-            <figure class="fig narrow">
-              <img src="assets/pasar-mobile.jpg" width="720" height="1558" alt="PasarHalal Korea 모바일 PWA" decoding="async">
-              <figcaption data-en="Mobile-first PWA.">모바일 우선 PWA.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="case" id="medaccess">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 04</span><span data-en="Team lead · 5-person team">팀 리드 · 5인 팀</span><span>2026</span></p>
-          <h3>MedAccess AI <span data-en="A voice-first clinical copilot for rural and underserved clinics">농촌·취약지역 보건 인력을 위한 음성 우선 임상 코파일럿</span></h3>
-          <p class="case-lead" data-en="A PWA that takes spoken queries in the patient’s language, reads images locally, and answers with clinical references. I led the 5-person team and wrote 181 of 204 commits (89%).">환자의 언어로 음성 질의를 받고, 로컬 이미지 판독과 임상 근거 검색으로 답하는 PWA. 5명 팀의 리드로 204개 커밋 중 181개(89%)를 작성했습니다.</p>
-          <div class="tags">
-            <span class="tag accent" data-en="Lead · 181/204 commits">리드 · 181/204 commits</span>
-            <span class="tag">BM25 retrieval</span>
-            <span class="tag" data-en="Local ONNX vision">로컬 ONNX 판독</span>
-            <span class="tag">PWA</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="In rural clinics one health worker covers thousands of people. Reference material sits in a book on a shelf, existing tools assume fast internet and English, and sending patient images to a cloud model is a hard sell.">농촌 진료소에서 한 명의 보건 인력이 수천 명을 봅니다. 참고 자료는 책장에 있고, 기존 도구는 빠른 인터넷과 영어를 전제로 하며, 환자 이미지를 클라우드 모델로 보내는 것도 부담입니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="A pnpm monorepo with a React PWA on Vite, an Express API, MongoDB, and OpenRouter multi-model calls. A spoken query is grounded by a hand-written BM25 retriever over 31 seed clinical documents before the prompt is built. Skin, chest, and retinal images are read by a FastAPI sidecar running ConvNeXt and ONNX models locally across four modalities and 27 conditions. Only text findings leave the host. The UI shows top-three differentials instead of a single label.">pnpm 모노레포: React PWA(Vite), Express API, MongoDB, OpenRouter 멀티모델. 음성 질의는 직접 작성한 BM25 검색(31개 임상 문서)으로 근거를 찾은 뒤 프롬프트에 넣습니다. 피부·흉부·망막 이미지는 FastAPI sidecar에서 ConvNeXt·ONNX 로컬 추론으로 4개 모달리티, 27개 질환을 판독합니다. 호스트를 떠나는 건 텍스트 소견뿐입니다. UI는 단일 라벨 대신 상위 3개 감별을 보여줍니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="On 1,511 held-out skin lesion images (ISIC 2018): 74.2% top-1, 96.6% top-3.">피부 병변 홀드아웃 <strong>1,511</strong>장(ISIC 2018): top-1 <strong>74.2%</strong>, top-3 <strong>96.6%</strong>.</li>
-                <li data-en="4 modalities, 27 conditions: 18 chest X-ray findings, 7 skin lesions, and retinal conditions."><strong>4</strong>개 모달리티, <strong>27</strong>개 질환: 흉부 X-ray 18, 피부 병변 7, 망막 질환.</li>
-                <li data-en="Zero images sent to a cloud model; images are read on the host sidecar.">클라우드 모델로 나가는 이미지 <strong>0</strong>장. 판독은 호스트 sidecar에서.</li>
-                <li data-en="Melanoma top-1 recall was 60.2%, so the UI surfaces top-three differentials rather than one diagnosis.">흑색종 top-1 recall이 60.2%라서 단일 진단 대신 top-3 감별을 노출.</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> TypeScript · React · Vite · Express · MongoDB · OpenRouter · BM25 · FastAPI · ConvNeXt · ONNX · PWA</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>96.6%</strong><span data-en="top-3 on 1,511 images">1,511장 top-3</span></div>
-              <div class="metric"><strong>74.2%</strong><span data-en="top-1 on 1,511 images">1,511장 top-1</span></div>
-              <div class="metric"><strong>27</strong><span data-en="conditions, 4 modalities">개 질환, 4개 모달리티</span></div>
-              <div class="metric"><strong>89%</strong><span data-en="of commits (181/204)">커밋 비중 (181/204)</span></div>
-            </div>
-            <figure class="fig">
-              <img src="assets/med-hero.jpg" width="1280" height="720" alt="MedAccess AI 데모 화면" decoding="async">
-              <figcaption data-en="MedAccess AI, 5-person team.">MedAccess AI, 5인 팀.</figcaption>
-            </figure>
-            <figure class="fig narrow">
-              <img src="assets/med-mobile.jpg" width="375" height="812" alt="MedAccess AI 모바일 PWA 화면" decoding="async">
-              <figcaption data-en="Patient-language voice flow on a phone.">휴대폰에서 환자 언어로 음성 질의.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="case" id="fishlinic">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 05</span><span data-en="Team lead · 4-person team">팀 리드 · 4인 팀</span><span>2026</span></p>
-          <h3>Fishlinic <span data-en="An aquarium that monitors water itself and only acts after approval">수질을 스스로 감시하고, 승인 후에만 움직이는 AI 수족관</span></h3>
-          <p class="case-lead" data-en="Arduino sensors, a NestJS backend, an Expo app, and an AI agent in one system. As lead architect I wrote 111 of 136 commits (82%).">Arduino 센서부터 NestJS 백엔드, Expo 앱, AI 에이전트까지 하나로 연결한 스마트 수족관. 리드 아키텍트로 136개 커밋 중 111개(82%)를 작성했습니다.</p>
-          <div class="tags">
-            <span class="tag accent" data-en="Lead architect · 111/136 commits">리드 아키텍트 · 111/136 commits</span>
-            <span class="tag" data-en="9 gated tools">도구 9개 · 승인 게이트</span>
-            <span class="tag" data-en="5-min monitor">5분 모니터</span>
-            <span class="tag">Expo · NestJS</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="pH, oxygen, and temperature drift slowly, and a dashboard is useless if nobody is watching it. The system had to notice problems by itself without letting an AI switch a pump, feeder, or light on its own.">pH·산소·수온은 천천히 나빠지고, 대시보드는 아무도 보고 있지 않으면 소용없습니다. 시스템이 스스로 감지하되, AI가 임의로 펌프·먹이·조명을 켜면 안 됐습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="A pnpm monorepo with a NestJS backend (TypeORM, SQLite in development, PostgreSQL in production), an Expo SDK 54 React Native app, a Next.js dashboard, a FastAPI predictor, and a serial bridge. One Arduino reports pH, dissolved oxygen, CO2, and temperature; the backend pushes sensor:update, alert:new, fish:count, health:report, and actuator:state over WebSocket. The Veronica agent uses nine tools, six read and three write, and runs in confirm mode by default so a human approves each action. A five-minute monitor checks four safe ranges, and a 07:01 cron sends a morning brief. YOLO disease and fish-count models, ConvLSTM-VAE, and RandomForest are wired into the pipeline.">pnpm 모노레포: NestJS 백엔드(TypeORM, 개발 SQLite·운영 PostgreSQL), Expo SDK 54 React Native 앱, Next.js 대시보드, FastAPI 예측기, 시리얼 브리지. 통합 Arduino가 pH·용존산소·CO2·수온을 보내고, 백엔드는 sensor:update·alert:new·fish:count·health:report·actuator:state를 WebSocket으로 푸시합니다. Veronica 에이전트는 도구 9개(읽기 6, 쓰기 3)를 쓰며 기본 confirm 모드에서 사람이 승인한 뒤 실행합니다. 5분 주기 모니터가 4개 안전 범위를 점검하고, 07:01 cron이 아침 브리핑을 보냅니다. YOLO 질병·개체수, ConvLSTM-VAE, RandomForest 모델을 연결했습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="111 of 136 commits (82%) on a four-person team; owned backend, mobile, shared types, and the AI agent.">4인 팀에서 <strong>111/136</strong> 커밋(82%). 백엔드·모바일·공유 타입·AI 에이전트 담당.</li>
-                <li data-en="Nine agent tools, six read and three write, gated behind confirm-before-act by default.">에이전트 도구 <strong>9</strong>개(읽기 6, 쓰기 3), 기본 confirm-before-act 게이트.</li>
-                <li data-en="Proactive monitor every 5 minutes over 4 water ranges; morning brief at 07:01."><strong>5분</strong> 주기 모니터로 4개 수질 범위 점검. 07:01 아침 브리핑.</li>
-                <li data-en="Five WebSocket event types; hardware connected to real sensor data.">WebSocket 이벤트 <strong>5</strong>종. 실 센서 데이터로 하드웨어 연동.</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> NestJS · TypeORM · SQLite · PostgreSQL · Expo SDK 54 · React Native 0.81 · Next.js 16 · FastAPI · YOLO · ConvLSTM-VAE · RandomForest · Ollama · Socket.IO · Arduino C++ · pnpm</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>82%</strong><span data-en="of commits (111/136)">커밋 비중 (111/136)</span></div>
-              <div class="metric"><strong>9</strong><span data-en="tools, 6 read / 3 write">도구 9개, 읽기 6·쓰기 3</span></div>
-              <div class="metric"><strong>5 min</strong><span data-en="monitor sweep">모니터 주기</span></div>
-              <div class="metric"><strong>5</strong><span data-en="Socket event types">Socket 이벤트 종류</span></div>
-            </div>
-            <figure class="fig narrow tall">
-              <img src="assets/fish-mobile.jpg" width="720" height="1294" alt="Fishlinic 모바일 앱 화면" decoding="async">
-              <figcaption data-en="Fishlinic mobile app, Expo SDK 54.">Fishlinic 모바일 앱, Expo SDK 54.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="case" id="allergy">
-        <header class="case-head">
-          <p class="kicker"><span>CASE 06</span><span data-en="Team project · HaksengUz Cohort 1">팀 프로젝트 · HaksengUz Cohort 1</span><span data-en="2026.09 – 11">2026.09 – 11</span></p>
-          <h3>Allergy AI Companion <span data-en="Rules own safety, the LLM owns conversation and extraction">안전 판정은 규칙이, 대화는 LLM이 맡는 알레르기 컴패니언</span></h3>
-          <p class="case-lead" data-en="A PWA that combines pollen, air quality, and symptoms, then points to nearby clinics. I wrote 176 of 177 commits.">꽃가루·대기질·증상을 묶어 위험을 알리고 병원을 찾아주는 PWA. 177개 커밋 중 176개를 작성했습니다.</p>
-          <div class="tags">
-            <span class="tag accent" data-en="176/177 commits">176/177 commits</span>
-            <span class="tag">LangGraph</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">PWA</span>
-          </div>
-        </header>
-        <div class="case-grid">
-          <div class="pac">
-            <section class="p">
-              <h4 data-en="Problem">문제</h4>
-              <p data-en="Allergy risk mixes weather, pollen, and symptoms. Giving safety judgement to an LLM means a sentence like “no trouble breathing” can be read as a red flag.">알레르기 위험은 날씨·꽃가루·증상이 얽혀 있고, LLM에 안전 판정을 맡기면 “숨쉬기 힘들지 않음” 같은 문장도 위험 신호로 읽힐 수 있습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Approach">접근</h4>
-              <p data-en="A FastAPI backend streams a LangGraph symptom agent over SSE, while every safety verdict stays in a deterministic rule engine. The red-flag scan covers English and Korean with a negation guard, so “no breathing difficulty” stays LOW. Pollen comes from the KMA index, verified live for Seoul; weather and air quality from Open-Meteo; hospitals from Naver Local Search, widening the radius when empty. The system also has hourly alerts with quiet hours, VAPID web push, JWT and rate limits, sensitive-data consent with export and deletion, and bring-your-own LLM keys encrypted at rest with a provider allowlist and no silent fallback to the server key.">FastAPI + LangGraph 증상 에이전트를 SSE로 스트리밍하되, 모든 안전 판정은 결정적 규칙 엔진이 소유합니다. 영·한 red-flag 스캔에 부정어 처리를 넣어 “호흡곤란 없음”은 LOW로 유지합니다. 꽃가루는 서울 실측으로 검증한 KMA 지수, 날씨·대기질은 Open-Meteo, 병원은 Naver Local Search에서 찾고 결과가 없으면 검색 반경을 넓힙니다. 시간별 알림과 조용한 시간, VAPID 웹 푸시, JWT와 rate limit, 민감정보 동의·내보내기·삭제, 사용자별 LLM 키 암호화 저장(프로바이더 allowlist, 실패 시 서버 키로 조용히 fallback 금지)을 넣었습니다.</p>
-            </section>
-            <section class="p">
-              <h4 data-en="Result">결과</h4>
-              <ul class="result-list">
-                <li data-en="176 of 177 commits; backend, chat agent, safety rules, push, privacy, and BYO key support.">커밋 <strong>176/177</strong>. 백엔드·대화 에이전트·안전 규칙·푸시·프라이버시·BYO 키 담당.</li>
-                <li data-en="LLM handles conversation and extraction only; the rule engine owns 100% of safety verdicts.">LLM은 대화·추출만. 안전 판정 <strong>100%</strong> 규칙 엔진.</li>
-                <li data-en="Negation-aware red-flag scan in English and Korean; bounded read-only tools streamed over SSE.">부정어 보존 red-flag 스캔(영·한), SSE 위에서 제한된 read-only 도구.</li>
-                <li data-en="Live Seoul pollen, air quality, clinic lookup, hourly alerts, data export and deletion, encrypted BYO keys.">서울 꽃가루 실측, 대기질, 병원 검색, 시간별 알림, 데이터 내보내기·삭제, BYO 키 암호화.</li>
-              </ul>
-            </section>
-            <p class="tech"><b>Stack</b> Python · FastAPI · LangGraph · PostgreSQL · Redis · React · Vite · Tailwind CSS v4 · PWA · Caddy · nginx · Docker Compose</p>
-          </div>
-          <div class="case-side">
-            <div class="metrics">
-              <div class="metric"><strong>176/177</strong><span data-en="commits by me">작성 커밋</span></div>
-              <div class="metric"><strong>100%</strong><span data-en="safety verdicts from rules">안전 판정 규칙 비중</span></div>
-              <div class="metric"><strong>KMA</strong><span data-en="pollen index verified live for Seoul">서울 꽃가루 지수 실측 검증</span></div>
-              <div class="metric"><strong>0</strong><span data-en="silent fallbacks to server LLM key">서버 키로 조용한 fallback</span></div>
-            </div>
-            <div class="diagram" role="group" aria-label="안전 판정 구조">
-              <p class="dia-title" data-en="When a symptom arrives">증상이 들어오면</p>
-              <div class="dia-block">
-                <span class="dia-label" data-en="LLM agent">LLM 에이전트</span>
-                <p class="dia-note" data-en="Asks follow-up questions and extracts structured symptoms. No safety verdict.">후속 질문과 증상 구조화만. 안전 판정 없음.</p>
-              </div>
-              <div class="dia-block">
-                <span class="dia-label" data-en="Rule engine">규칙 엔진</span>
-                <p class="dia-note" data-en="Owns risk, red-flag scan, and negation guard. “No breathing difficulty” stays LOW.">위험도·red-flag·부정어 처리 소유. “호흡곤란 없음”은 LOW 유지.</p>
-              </div>
-              <div class="dia-block">
-                <span class="dia-label" data-en="Environment + clinic">환경 + 병원</span>
-                <p class="dia-note" data-en="KMA pollen, Open-Meteo weather and air, Naver clinics with radius widening, hourly push with quiet hours.">KMA 꽃가루, Open-Meteo 날씨·대기, Naver 병원(반경 확장), 조용한 시간 포함 시간별 푸시.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="section wrap" id="more" aria-labelledby="more-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">02</span>
-        <div>
-          <h2 id="more-title" data-en="Also built, running, or designed">그 외 프로젝트</h2>
-          <p class="sec-desc" data-en="All of them, with status. Shipped products, AI agents, infrastructure, prototypes, and early learning projects are separated so nothing is padded.">운영·출시·설계·프로토타입을 상태와 함께 모았습니다. 제품, AI 에이전트, 인프라, 초기 학습 프로젝트를 나눠 적었습니다.</p>
-        </div>
-      </header>
-
-      <div class="also-grid">
-        <section class="also-card">
-          <h3 data-en="AI and automation">AI · 자동화</h3>
-          <ul class="proj-list">
-            <li><span class="proj-name">Masjid Live Translation</span><span class="proj-meta" data-en="Arabic speech → English, Russian, Korean, Uzbek on a mosque TV. NestJS + Bun, Deepgram ASR, Microsoft Translator, WebSocket, Intel N100. About 1.5 s end to end, about $20/month. 58/62 commits.">아랍어 음성 → 영·러·한·우즈벡어로 모스크 TV 자막. NestJS+Bun, Deepgram ASR, Microsoft Translator, WebSocket, Intel N100. 종단 약 1.5초, 월 약 $20. 58/62 commits.</span><span class="proj-tags">NestJS · Bun · WebSocket · CI</span></li>
-            <li><span class="proj-name">Journal</span><span class="proj-meta" data-en="Handwritten diary photo → two independent OCR engines (cloud + local Surya 650M on a Pi 5) → transcript with only disagreements flagged for confirmation → markdown in an Obsidian vault. Never invents missing words. 99/112 commits.">손글씨 일기 사진 → 두 OCR 엔진(클라우드 + Pi 5의 로컬 Surya 650M)이 독립 판독 → 불일치만 표시해 확인 → Obsidian vault 마크다운. 없는 단어를 지어내지 않음. 99/112 commits.</span><span class="proj-tags">TypeScript · NestJS · Surya · Pi 5</span></li>
-            <li><span class="proj-name">Sunnystep Support Agent</span><span class="proj-meta" data-en="Autonomous customer-support agent for a Singapore footwear brand: reads order, stock, policy, and sizing, then starts exchanges, issues store credit, or cancels unshipped orders. Hands off angry, damaged, or medical cases. Eval scorecard included.">싱가포르 신발 브랜드용 자율 고객지원 에이전트. 주문·재고·정책·사이즈를 조회하고 교환·스토어 크레딧·미배송 취소를 실행. 화난 고객·파손·의학 질문은 사람에게 인계. eval scorecard 포함.</span><span class="proj-tags">AI SDK 5 · OpenRouter · Zod · Vitest</span></li>
-            <li><span class="proj-name">Learhelp</span><span class="proj-meta" data-en="Language-academy AI agents: homework arrives from Telegram, is graded item by item with personal feedback, live games run, and the teacher sees one dashboard. Group-scoped isolation and payment ledger modelled. Requirements stage.">언어학원 운영 AI 에이전트: Telegram으로 받은 숙제를 항목별로 채점해 개인 피드백, 라이브 게임, 교사용 대시보드. 그룹 단위 격리와 결제 원장 모델링. 요구사항 단계.</span><span class="proj-tags">Telegram · LangGraph · Req</span></li>
-            <li><span class="proj-name">Smiletech</span><span class="proj-meta" data-en="Agency site for a three-person AI, vision, and fullstack team in Seoul: four languages with next-intl, research-driven section copy, Next.js 16. 35 commits.">서울의 3인 AI·비전·풀스택 팀 에이전시 사이트. next-intl 4개 언어, 리서치 기반 섹션 카피, Next.js 16. 35 commits.</span><span class="proj-tags">Next.js 16 · next-intl · 4 languages</span></li>
-            <li><span class="proj-name">Hermes Realtime Voice</span><span class="proj-meta" data-en="Python realtime voice loop experiment.">Python 실시간 음성 루프 실험.</span><span class="proj-tags">Python · audio</span></li>
-          </ul>
-        </section>
-
-        <section class="also-card">
-          <h3 data-en="Products and commerce">제품 · 커머스</h3>
-          <ul class="proj-list">
-            <li><span class="proj-name">QR_BBB / POS Boss v1</span><span class="proj-meta" data-en="QR ordering restaurant POS before PosBoss: NestJS 11, MongoDB, Socket.IO, ESC/POS printing, customer and admin React PWAs. 55 commits.">PosBoss 이전의 QR 주문 레스토랑 POS. NestJS 11, MongoDB, Socket.IO, ESC/POS 출력, 고객·관리자 React PWA. 55 commits.</span><span class="proj-tags">NestJS 11 · MongoDB · Socket.IO</span></li>
-            <li><span class="proj-name">TableTap AI</span><span class="proj-meta" data-en="Progressive dining system: NestJS, MongoDB, and Socket.IO backend with React PWA and Expo mobile app.">프로그레시브 다이닝 시스템. NestJS·MongoDB·Socket.IO 백엔드, React PWA와 Expo 모바일 앱.</span><span class="proj-tags">NestJS · MongoDB · Expo</span></li>
-            <li><span class="proj-name">Meditech</span><span class="proj-meta" data-en="Clinic service built with NestJS and Next.js.">NestJS·Next.js로 만든 의료 서비스.</span><span class="proj-tags">NestJS · Next.js</span></li>
-            <li><span class="proj-name">Digital Business Card</span><span class="proj-meta" data-en="Profile served by NestJS GraphQL and Apollo with Prisma on CockroachDB, one docker compose up.">NestJS GraphQL·Apollo와 Prisma·CockroachDB로 프로필을 서빙. docker compose up 하나로 실행.</span><span class="proj-tags">GraphQL · Prisma · CockroachDB</span></li>
-            <li><span class="proj-name">URL Checker</span><span class="proj-meta" data-en="Async batch URL checker: five concurrent HEAD requests, live progress polling, cancel mid-flight. NestJS + React/Zustand + Docker.">비동기 URL 일괄 검사: HEAD 5개 동시 실행, 진행률 라이브 폴링, 중간 취소. NestJS + React/Zustand + Docker.</span><span class="proj-tags">NestJS · React · Docker</span></li>
-            <li><span class="proj-name">Personal Website</span><span class="proj-meta" data-en="Next.js 14 portfolio with shadcn/ui, Magic UI, Framer Motion, deployed on Vercel.">Next.js 14, shadcn/ui, Magic UI, Framer Motion, Vercel 배포 포트폴리오.</span><span class="proj-tags">Next.js · Vercel</span></li>
-          </ul>
-        </section>
-
-        <section class="also-card">
-          <h3 data-en="Infrastructure and tools">인프라 · 도구</h3>
-          <ul class="proj-list">
-            <li><span class="proj-name">Self-hosted infrastructure</span><span class="proj-meta" data-en="Raspberry Pi 5, 9 domains, 11 PM2 processes, 3 Docker containers, Nginx, 2 Cloudflare tunnels, 0 public IP addresses.">Raspberry Pi 5, 도메인 9개, PM2 프로세스 11개, Docker 컨테이너 3개, Nginx, Cloudflare Tunnel 2개, 공인 IP 0개.</span><span class="proj-tags">Pi 5 · PM2 · Nginx · Cloudflare</span></li>
-            <li><span class="proj-name">Home VPS Auto Deploy</span><span class="proj-meta" data-en="One-click setup for Cloudflare Tunnel, Nginx, and Node/PM2 deployment without a public IP.">공인 IP 없이 Cloudflare Tunnel·Nginx·Node/PM2 배포를 한 번에 설정하는 스크립트.</span><span class="proj-tags">Shell · Nginx · Cloudflare</span></li>
-            <li><span class="proj-name">SiteGuard</span><span class="proj-meta" data-en="ESP32 smart helmet and Java desktop incident monitor. Early software prototype; hardware verification remains.">ESP32 스마트 안전모와 Java 데스크톱 관제. 이른 소프트웨어 프로토타입이며 하드웨어 검증은 남아 있음.</span><span class="proj-tags">ESP32 · Java · prototype</span></li>
-            <li><span class="proj-name">Masjid Quran Bench</span><span class="proj-meta" data-en="Clip extraction and verse data preparation for Arabic speech benchmarking.">아랍어 음성 벤치마크용 구간 추출과 구절 데이터 준비 스크립트.</span><span class="proj-tags">Python · Parquet</span></li>
-            <li><span class="proj-name">RAG Assignment</span><span class="proj-meta" data-en="Self-RAG paper review, slides, and report for Sejong University’s Modern AI Models course.">세종대 Modern AI Models 수업의 Self-RAG 논문 리뷰, 슬라이드, 보고서.</span><span class="proj-tags">Self-RAG · seminar</span></li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="early">
-        <h3 data-en="Earlier work, 2021–2025">초기 작업, 2021–2025</h3>
-        <p data-en="Burak · EID Restaurant · PizzaHouse · ModernPOS · Nestar · Next Property · Nest Property · Book Store · Zoo · Reja · TakeQalam · Simon Game · Todo App. NestJS, Next.js, Express, React, MongoDB, PostgreSQL.">Burak · EID Restaurant · PizzaHouse · ModernPOS · Nestar · Next Property · Nest Property · Book Store · Zoo · Reja · TakeQalam · Simon Game · Todo App. NestJS, Next.js, Express, React, MongoDB, PostgreSQL.</p>
-      </div>
-    </section>
-
-    <section class="section wrap" id="experience" aria-labelledby="exp-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">03</span>
-        <div>
-          <h2 id="exp-title" data-en="Experience">경력</h2>
-          <p class="sec-desc" data-en="Paid engineering since February 2021, mostly while carrying a double major. Total 5+ years.">2021년 2월부터 재학 중에도 계속 일했습니다. 총 5년 6개월 이상.</p>
-        </div>
-      </header>
-
-      <ol class="timeline">
-        <li class="job">
-          <div class="job-when" data-en="2026.09 – present">2026.09 – 현재</div>
-          <div class="job-body">
-            <h3>MILANA PREMIUM <span data-en="Full-Stack AI Engineer (contract) · Remote">Full-Stack AI Engineer (계약) · 원격</span></h3>
-            <p class="job-note" data-en="Apparel manufacturer running three production plants.">3개 생산 공장을 운영하는 패션 제조사.</p>
-            <ul>
-              <li data-en="Own six ERP domains (catalog/BOM, purchasing, sales, inventory, planning, finance) plus shared DTOs, enums, types, and bug triage; reviewer for production, packaging, and fulfillment.">ERP 6개 도메인(catalog/BOM, purchasing, sales, inventory, planning, finance)과 공유 DTO·enum·type, 버그 관리를 소유. production·packaging·fulfillment 리뷰어.</li>
-              <li data-en="Refactored the six domains without breaking callers: 577 routes, 475 OpenAPI paths, and 97 table DDLs match; 712 regression cases pass with 0 skips; 4,176 backend tests collect; 55 Linux deployment fault tests pass.">호출자를 깨지 않고 6개 도메인 재구성: 577 라우트, 475 OpenAPI 경로, 97 테이블 DDL 일치. 회귀 케이스 712개 통과(skip 0), 백엔드 테스트 4,176개 수집, Linux 배포 fault 테스트 55개 통과.</li>
-              <li data-en="Fixed double stock on receipt retry with caller/order/payload receipt identity and locking, and concurrent invoice and accessory-return races with lock/refetch. Built Stage 1 of the forecast platform (grants, reviewed publications, RabbitMQ pinned replay) and replay-safe manager approval and sample handoff in the staff backend.">입고 재시도 시 재고 이중 증가를 caller/order/payload receipt identity와 lock으로 수정. 동시 인보이스·반품 허용량 경합은 lock/refetch로 수정. 예측 플랫폼 Stage 1(권한 grant, 검토 publication, RabbitMQ pin replay)과 staff 백엔드의 replay-safe 매니저 승인·샘플 핸드오프 구현.</li>
-              <li data-en="Delivered the Factory Executive app: 17 Expo screens, 338 mobile tests, 26 requirement areas normalized into 325 requirements and 21 constraints. Set up Milana CRM locally on Twenty v2.51.">Factory Executive 앱: Expo 17개 화면, 모바일 테스트 338개, 요구 26개 영역을 325개 요구사항·21개 제약으로 정리. Milana CRM은 Twenty v2.51로 로컬 구성.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job">
-          <div class="job-when" data-en="2025.08 – present">2025.08 – 현재</div>
-          <div class="job-body">
-            <h3>BRAINTRUST NETWORK <span data-en="Full-Stack Engineer (vetted) · Remote">Full-Stack Engineer (검증 엔지니어) · 원격</span></h3>
-            <ul>
-              <li data-en="Cut API response time 75% (200 ms → 50 ms) on a production SaaS with Redis caching and query optimisation.">Redis 캐싱과 쿼리 최적화로 운영 중인 SaaS API 응답 시간을 75% 단축 (200ms → 50ms).</li>
-              <li data-en="Shipped NestJS microservices and React/TypeScript features; automated Docker → GitHub Actions → AWS (EC2/RDS/S3), about 60% faster releases.">NestJS 마이크로서비스와 React/TypeScript 기능 출시. Docker → GitHub Actions → AWS(EC2/RDS/S3) 자동화로 릴리스 약 60% 단축.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job">
-          <div class="job-when" data-en="2024.07 – 2025.02">2024.07 – 2025.02</div>
-          <div class="job-body">
-            <h3>DEVEX LLC <span data-en="Lead Full-Stack Instructor · Seoul">Lead Full-Stack Instructor · 서울</span></h3>
-            <ul>
-              <li data-en="Shipped 5+ production NestJS/Next.js projects in seven months, owning database schema, API contracts, deployment, and code review.">7개월간 NestJS/Next.js 운영 프로젝트 5개 이상 출시. DB 스키마, API 계약, 배포, 코드 리뷰 담당.</li>
-              <li data-en="Led the curriculum for 20+ students; 3 graduates were hired as developers within three months.">학생 20명 이상 커리큘럼 리드. 졸업생 3명이 3개월 안에 개발자로 채용.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job">
-          <div class="job-when" data-en="2023.07 – 2024.06">2023.07 – 2024.06</div>
-          <div class="job-body">
-            <h3>SEJONG UNIVERSITY <span data-en="Teaching Assistant, Web Development · Seoul">웹 개발 조교 · 서울</span></h3>
-            <ul>
-              <li data-en="Wrote Docker and REST/GraphQL integration guides adopted as official course material for 50+ students.">Docker·REST/GraphQL 통합 가이드를 작성해 50명 이상 학생의 공식 수업 자료로 사용.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="job">
-          <div class="job-when" data-en="2021.02 – 2023.12">2021.02 – 2023.12</div>
-          <div class="job-body">
-            <h3>NOVATECH SOLUTIONS <span data-en="Software Developer · Remote">Software Developer · 원격</span></h3>
-            <ul>
-              <li data-en="Built full-stack SaaS and client web apps with Express.js, PostgreSQL, and MySQL. Asset and query optimisation cut page load time 25%.">Express.js·PostgreSQL·MySQL로 SaaS와 고객 웹 앱 개발. 에셋·쿼리 최적화로 페이지 로드 25% 단축.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section wrap" id="stack" aria-labelledby="stack-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">04</span>
-        <div>
-          <h2 id="stack-title" data-en="Stack, and where I used it">기술, 어디에 썼는지</h2>
-          <p class="sec-desc" data-en="Not a list of logos. Each line names the system it shipped in.">아는 기술을 나열하지 않고, 실제로 어느 시스템에 썼는지 적었습니다.</p>
-        </div>
-      </header>
-
-      <div class="stack-grid">
-        <section class="stack-card">
-          <h3 data-en="Backend">백엔드</h3>
-          <ul>
-            <li><b>NestJS</b><span data-en="PosBoss, PasarHalal, Masjid translation, Fishlinic, QR_BBB, MILANA forecast services (Node 24).">PosBoss, PasarHalal, Masjid 번역, Fishlinic, QR_BBB, MILANA 예측 서비스(Node 24).</span></li>
-            <li><b>FastAPI</b><span data-en="Milana ERP, MedAccess vision sidecar, Fishlinic predictor, Allergy API.">Milana ERP, MedAccess 판독 sidecar, Fishlinic 예측기, Allergy API.</span></li>
-            <li><b>Express</b><span data-en="MedAccess API, NovaTech client apps.">MedAccess API, NovaTech 고객 앱.</span></li>
-            <li><b>Bun runtime</b><span data-en="PosBoss local server, Masjid backend.">PosBoss 로컬 서버, Masjid 백엔드.</span></li>
-          </ul>
-        </section>
-        <section class="stack-card">
-          <h3 data-en="Frontend">프론트엔드</h3>
-          <ul>
-            <li><b>React + Vite</b><span data-en="PosBoss PWAs, PasarHalal PWA, MedAccess PWA, QR_BBB, Allergy app.">PosBoss PWA, PasarHalal PWA, MedAccess PWA, QR_BBB, Allergy 앱.</span></li>
-            <li><b>Next.js 16 App Router</b><span data-en="PasarHalal dashboard and PWA, Fishlinic dashboard, Milana ERP frontend.">PasarHalal 대시보드·PWA, Fishlinic 대시보드, Milana ERP 프론트엔드.</span></li>
-            <li><b>Angular 21</b><span data-en="MILANA forecast platform workspace.">MILANA 예측 플랫폼 워크스페이스.</span></li>
-            <li><b>React Native + Expo</b><span data-en="Fishlinic mobile (SDK 54), Factory Executive (17 screens), TableTap.">Fishlinic 모바일(SDK 54), Factory Executive(17화면), TableTap.</span></li>
-          </ul>
-        </section>
-        <section class="stack-card">
-          <h3 data-en="Data">데이터</h3>
-          <ul>
-            <li><b>PostgreSQL</b><span data-en="Milana ERP (97 tables), MILANA forecast, staff sampling on PG 17, Fishlinic production.">Milana ERP(97 테이블), MILANA 예측, PG 17 staff sampling, Fishlinic 운영.</span></li>
-            <li><b>MongoDB + Mongoose</b><span data-en="PasarHalal (16 schemas), MedAccess, QR_BBB, posboss-main.">PasarHalal(16 스키마), MedAccess, QR_BBB, posboss-main.</span></li>
-            <li><b>SQLite + Drizzle</b><span data-en="PosBoss bun:sqlite, Fishlinic development.">PosBoss bun:sqlite, Fishlinic 개발.</span></li>
-            <li><b>Redis, CockroachDB</b><span data-en="Braintrust caching, Milana CRM stack, Digital Business Card with Prisma.">Braintrust 캐싱, Milana CRM 스택, Prisma 기반 Digital Business Card.</span></li>
-          </ul>
-        </section>
-        <section class="stack-card">
-          <h3 data-en="AI and ML">AI · ML</h3>
-          <ul>
-            <li><b>OpenRouter multi-model</b><span data-en="MedAccess, Sunnystep support agent, Journal cloud OCR.">MedAccess, Sunnystep 지원 에이전트, Journal 클라우드 OCR.</span></li>
-            <li><b>Local models</b><span data-en="ConvNeXt/ONNX on MedAccess, Ollama on Fishlinic, Surya 650M on Pi 5 for Journal.">MedAccess ConvNeXt/ONNX, Fishlinic Ollama, Journal Pi 5 Surya 650M.</span></li>
-            <li><b>Retrieval and agents</b><span data-en="Hand-written BM25 (MedAccess), LangGraph (Allergy), AI SDK 5 + Zod (Sunnystep), MCP SDK (Milana sampling backend).">직접 구현한 BM25(MedAccess), LangGraph(Allergy), AI SDK 5 + Zod(Sunnystep), MCP SDK(Milana sampling 백엔드).</span></li>
-            <li><b>Speech and vision</b><span data-en="Deepgram ASR + Microsoft Translator (Masjid), YOLO/ConvLSTM-VAE/RandomForest (Fishlinic).">Deepgram ASR + Microsoft Translator(Masjid), YOLO·ConvLSTM-VAE·RandomForest(Fishlinic).</span></li>
-          </ul>
-        </section>
-        <section class="stack-card">
-          <h3 data-en="Infrastructure">인프라</h3>
-          <ul>
-            <li><b>Docker Compose</b><span data-en="Milana CRM, Allergy stack, URL Checker, PasarHalal local. Production containers on Pi 5.">Milana CRM, Allergy 스택, URL Checker, PasarHalal 로컬. Pi 5 운영 컨테이너 3개.</span></li>
-            <li><b>GitHub Actions + AWS</b><span data-en="Braintrust Docker → Actions → EC2/RDS/S3; Masjid backend test workflow.">Braintrust Docker → Actions → EC2/RDS/S3. Masjid 백엔드 테스트 워크플로.</span></li>
-            <li><b>Nginx, Caddy, PM2, Cloudflare Tunnel</b><span data-en="Self-hosted Pi 5 with 9 domains, 2 tunnels, 0 public IP; PosBoss tunnel.">Pi 5 셀프호스팅(도메인 9개, 터널 2개, 공인 IP 0). PosBoss 터널.</span></li>
-            <li><b>RabbitMQ, NSIS, nssm</b><span data-en="MILANA forecast outbox; PosBoss Windows service and installer.">MILANA 예측 outbox. PosBoss Windows 서비스·설치 파일.</span></li>
-          </ul>
-        </section>
-        <section class="stack-card">
-          <h3 data-en="Verification">검증</h3>
-          <ul>
-            <li><b>pytest</b><span data-en="Milana ERP: 712 regression cases, 4,176 tests collected, PostgreSQL race tests.">Milana ERP: 회귀 케이스 712개, 테스트 4,176개 수집, PostgreSQL 경합 테스트.</span></li>
-            <li><b>bun test</b><span data-en="Factory Executive: 338 mobile tests across 17 screens.">Factory Executive: 17개 화면 모바일 테스트 338개.</span></li>
-            <li><b>node:test and Vitest</b><span data-en="MILANA forecast 131 frontend + 128 backend fixture tests; PasarHalal PWA 41/41.">MILANA 예측 프론트 131 + 백엔드 128, PasarHalal PWA 41/41.</span></li>
-            <li><b>Browser and data checks</b><span data-en="Visual review, persisted readback, stress runs, 55 Linux deployment fault tests.">화면 확인, 저장 후 재조회, 스트레스 실행, Linux 배포 fault 테스트 55개.</span></li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="proof-strip" role="group" aria-label="검증 숫자 요약">
-        <span><strong>712</strong> <span data-en="ERP regression cases">ERP 회귀 케이스</span></span>
-        <span><strong>4,176</strong> <span data-en="backend tests collected">백엔드 테스트 수집</span></span>
-        <span><strong>338</strong> <span data-en="mobile tests">모바일 테스트</span></span>
-        <span><strong>131 + 128</strong> <span data-en="forecast platform tests">예측 플랫폼 테스트</span></span>
-        <span><strong>55</strong> <span data-en="deployment fault tests">배포 fault 테스트</span></span>
-        <span><strong>41/41</strong> <span data-en="PWA tests">PWA 테스트</span></span>
-      </div>
-    </section>
-
-    <section class="section wrap" id="how" aria-labelledby="how-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">05</span>
-        <div>
-          <h2 id="how-title" data-en="How I work">일하는 방식</h2>
-          <p class="sec-desc" data-en="Four habits that show up in the numbers, and how I use AI agents without handing over judgement.">숫자로 드러나는 네 가지 습관, 그리고 판단을 넘기지 않고 AI 에이전트를 쓰는 방법.</p>
-        </div>
-      </header>
-
-      <div class="principles">
-        <article class="principle">
-          <span class="p-num" aria-hidden="true">01</span>
-          <h3 data-en="Pin the contract first">계약을 먼저 고정한다</h3>
-          <p data-en="Before refactoring, snapshot 577 routes, 475 OpenAPI paths, and 97 table DDLs. If callers stay intact, structure can change safely.">리팩터링 전에 577개 라우트, 475개 OpenAPI 경로, 97개 테이블 DDL을 스냅샷으로 잡습니다. 호출자가 깨지지 않으면 구조는 바꿔도 배포는 안전합니다.</p>
-        </article>
-        <article class="principle">
-          <span class="p-num" aria-hidden="true">02</span>
-          <h3 data-en="Stop retries in the data model">재시도는 데이터 모델에서 막는다</h3>
-          <p data-en="A receipt identity scoped to caller, order, and payload. Replay-safe approvals that leave one audit record. The same request can arrive twice and stock moves once.">입고 receipt identity를 caller·order·payload에 묶습니다. 승인 replay는 감사 기록을 한 번만 남깁니다. 같은 요청이 두 번 와도 재고는 한 번만 움직입니다.</p>
-        </article>
-        <article class="principle">
-          <span class="p-num" aria-hidden="true">03</span>
-          <h3 data-en="Work when the network is gone">네트워크가 없어도 동작하게</h3>
-          <p data-en="PosBoss keeps orders in SQLite on the shop PC. MedAccess reads images on a local ONNX sidecar. Journal runs local OCR on a Pi 5. The cloud stays optional where the job must not stop.">PosBoss는 매장 PC의 SQLite에 주문을 저장합니다. MedAccess는 로컬 ONNX sidecar에서 이미지를 읽습니다. Journal은 Pi 5에서 로컬 OCR을 돌립니다. 멈추면 안 되는 일에서 클라우드는 선택입니다.</p>
-        </article>
-        <article class="principle">
-          <span class="p-num" aria-hidden="true">04</span>
-          <h3 data-en="Publish the limit next to the number">한계를 숫자 옆에 공개한다</h3>
-          <p data-en="MedAccess skin top-3 is 96.6%, but melanoma top-1 recall is 60.2%. The UI shows three differentials, not one diagnosis. Good numbers need their conditions written down.">MedAccess 피부 모델은 top-3가 96.6%지만 흑색종 top-1 recall은 60.2%입니다. 그래서 UI는 단일 진단 대신 세 개 감별을 보여줍니다. 좋은 수치에는 조건을 같이 적습니다.</p>
-        </article>
-      </div>
-
-      <div class="ai-work">
-        <div class="ai-main">
-          <p class="side-kicker" data-en="WORKING WITH AI AGENTS">AI와 함께 일하는 방식</p>
-          <h3 data-en="Agents write a lot of the code. I keep the decisions, approvals, and proof.">구현은 AI 에이전트가 많이 합니다. 결정과 승인, 검증은 제가 합니다.</h3>
-          <p data-en="I use Claude Code, Codex, and Antigravity every day. Implementation speed comes from the agents; scope, structure, contracts, and merge criteria are mine. When an agent says “done”, I check tests, real execution, and repository evidence before believing it. Implementer and reviewer roles stay separate, and money or stock paths such as retries and concurrency get their own regression cases. That is why 4,176 tests collect and 712 regression cases pass after the ERP refactor.">Claude Code, Codex, Antigravity를 매일 씁니다. 구현 속도는 에이전트에 맡기지만 무엇을 만들지, 구조와 계약, 머지 기준은 제가 정합니다. 에이전트가 “완료”라고 말해도 테스트와 실제 실행, 저장소 증거를 확인하기 전에는 믿지 않습니다. 구현자와 리뷰어 역할을 분리하고, 재시도·동시성처럼 돈과 재고가 걸린 경로는 별도 회귀 케이스로 고정합니다. ERP 리팩터링 뒤 712개 회귀 케이스가 통과하고 백엔드 테스트 4,176개가 수집되는 이유도 이 방식 덕분입니다.</p>
-        </div>
-        <ul class="ai-list">
-          <li><b data-en="Decision">결정</b><span data-en="Me: scope, architecture, contracts, priority.">저: 범위, 아키텍처, 계약, 우선순위.</span></li>
-          <li><b data-en="Implementation">구현</b><span data-en="Agents do much of the typing; reviewer role separated.">에이전트가 많이 작성. 리뷰어 역할 분리.</span></li>
-          <li><b data-en="Proof">검증</b><span data-en="Tests, real run, visual and persisted-data checks, repository evidence.">테스트, 실제 실행, 화면·저장 데이터 확인, 저장소 증거.</span></li>
-          <li><b data-en="Merge rule">머지 기준</b><span data-en="No evidence, no merge. Limits disclosed.">증거 없으면 머지 없음. 한계는 함께 공개.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section wrap" id="contact" aria-labelledby="contact-title">
-      <header class="sec-head">
-        <span class="sec-num" aria-hidden="true">06</span>
-        <div>
-          <h2 id="contact-title" data-en="Contact">연락</h2>
-          <p class="sec-desc" data-en="Open to backend, full-stack, and AI engineer roles in Seoul. Available immediately once E-7 sponsorship is confirmed after February 2027.">서울에서 백엔드·풀스택·AI 엔지니어 포지션을 찾고 있습니다. 2027년 2월 졸업 후 E-7 스폰서십이 확정되면 즉시 근무 가능합니다.</p>
-        </div>
-      </header>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <figure class="portrait">
-            <img src="assets/me.jpg" width="900" height="965" alt="이스모일존 마샤리포프 프로필 사진" decoding="async">
-          </figure>
+      <div class="hero-copy">
+        <div class="identity">
+          <img src="assets/me.jpg" width="900" height="965" alt="이스모일존 마샤리포프" data-en-alt="Ismoiljon Masharipov">
           <div>
-            <h3>Ismoiljon Masharipov <span data-en="(이스모일존 마샤리포프)">이스모일존 마샤리포프</span></h3>
-            <p class="role" data-en="Full-stack &amp; AI Engineer · Seoul">풀스택·AI 엔지니어 · 서울</p>
-            <ul class="contact-links">
-              <li><span>Email</span><a href="mailto:career@ismaildev.uz">career@ismaildev.uz</a></li>
-              <li><span data-en="Email 2">이메일 2</span><a href="mailto:ismoiljonedu@gmail.com">ismoiljonedu@gmail.com</a></li>
-              <li><span>Phone</span><a href="tel:+821048960111">+82 10 4896 0111</a></li>
-              <li><span>GitHub</span><a href="https://github.com/Ismoiljon1101" target="_blank" rel="noopener">github.com/Ismoiljon1101</a></li>
-              <li><span>LinkedIn</span><a href="https://linkedin.com/in/ismoiljonmasharipov" target="_blank" rel="noopener">linkedin.com/in/ismoiljonmasharipov</a></li>
-              <li><span>Web</span><a href="https://pasarhalalkorea.com" target="_blank" rel="noopener">pasarhalalkorea.com</a></li>
-            </ul>
+            <p class="person-name" data-en="Ismoiljon Masharipov">이스모일존 마샤리포프</p>
+            <p class="muted small" data-en="Backend & full-stack engineer · Seoul">백엔드 · 풀스택 개발자 · 서울</p>
           </div>
         </div>
-
-        <div class="contact-side">
-          <dl class="status-list">
-            <div><dt data-en="Location">위치</dt><dd data-en="Seoul, South Korea">서울</dd></div>
-            <div><dt data-en="Visa">비자</dt><dd data-en="D-10 now · E-7 sponsorship needed after Feb 2027 · immediate start if sponsored">D-10 보유 · 2027.02 졸업 후 E-7 스폰서십 필요 · 스폰서십 확정 시 즉시 근무</dd></div>
-            <div><dt data-en="Education">학력</dt><dd data-en="Sejong University, Business Administration + Computer Engineering double major · graduating Feb 2027">세종대학교 경영학·컴퓨터공학 복수전공 · 2027.02 졸업 예정</dd></div>
-            <div><dt data-en="Languages">언어</dt><dd data-en="Korean KIIP Level 3 · English C1 (IELTS 7) · Uzbek native · Turkish bilingual · Russian intermediate">한국어 KIIP 3급 · English C1 (IELTS 7) · 우즈벡어 원어민 · 터키어 이중언어 · 러시아어 중급</dd></div>
-            <div><dt data-en="Target roles">희망 역할</dt><dd data-en="Backend · Full-stack · AI Engineer / Forward Deployed Engineer">백엔드 · 풀스택 · AI 엔지니어 (FDE)</dd></div>
-          </dl>
-          <div class="docs">
-            <h3 data-en="Documents">문서</h3>
-            <div class="doc-links">
-              <a href="assets/resume_ko.pdf" data-en="Resume (1 page)">이력서 (1장)</a>
-              <a href="assets/cover_letter_ko.pdf" data-en="Cover letter (1 page)">자기소개서 (1장)</a>
-              <a href="assets/career_description_ko.pdf" data-en="Career description (1 page)">경력기술서 (1장)</a>
-              <a href="assets/application_ko_3p.pdf" data-en="Application packet (3 pages)">지원서 통합 (3장)</a>
-              <a class="pdf-live" href="assets/portfolio_ko.pdf" data-en-href="assets/portfolio_en.pdf" data-en="Portfolio PDF">포트폴리오 PDF</a>
-            </div>
-          </div>
+        <h1 id="hero-title" data-en="Software built for real operations.">실제 운영을 위한<br class="ko-break"> 소프트웨어.</h1>
+        <p class="hero-lead" data-en="I develop manufacturing ERP, B2B SaaS and products that work in real operational environments.">제조 ERP와 B2B SaaS, 실제 운영 환경에서 동작하는 제품을 개발합니다.</p>
+        <p class="hero-meta" data-en="4+ years hands-on engineering · 5 years 6 months total career including teaching">실무 개발 4년 이상 · 교육 포함 총 경력 5년 6개월</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work" data-en="View selected work ↘">대표 프로젝트 보기 ↘</a>
+          <a class="button button-outline" href="mailto:career@ismaildev.uz" data-en="Get in touch">연락하기</a>
         </div>
       </div>
-
-      <footer class="foot">
-        <p data-en="As of 2026.12.24. Only numbers checked in repositories, ledgers, or test runs appear here.">2026.12.24 기준. 저장소·문서·실행 결과에서 확인한 수치만 적었습니다.</p>
-        <p><a href="#top" data-en="Back to top ↑">맨 위로 ↑</a></p>
-      </footer>
+      <figure class="hero-visual">
+        <div class="hero-visual-header">
+          <span class="live-dot"></span>
+          <span data-en="Selected product interfaces">대표 제품 화면</span>
+          <span class="visual-label" data-en="Software & IoT">소프트웨어 · IoT</span>
+        </div>
+        <div class="hero-image">
+          <img src="assets/pos-hero.jpg" width="1600" height="744" alt="PosBoss 주문 관리 화면" data-en-alt="PosBoss order-management interface" fetchpriority="high">
+          <img src="assets/fish-mobile.jpg" width="720" height="1294" alt="Fishlinic 수질 모니터링 앱" data-en-alt="Fishlinic water-monitoring app" decoding="async">
+        </div>
+        <div class="hero-visual-footer">
+          <span>PosBoss · Fishlinic</span>
+          <a href="projects.html" data-en="Project gallery →">프로젝트 갤러리 →</a>
+        </div>
+      </figure>
+    </section>
+    <section class="proof-strip wrap" aria-label="주요 성과" data-en-aria="Selected results">
+      <div class="proof-item">
+        <strong>6</strong>
+        <div><b data-en="ERP domains">ERP 업무 영역</b><span data-en="Milana Premium · current role">Milana Premium · 현재 담당</span></div>
+      </div>
+      <div class="proof-item">
+        <strong>712</strong>
+        <div><b data-en="Regression cases verified">회귀 테스트 검증</b><span data-en="Contract-preserving ERP refactor">기존 계약 유지 리팩터링</span></div>
+      </div>
+      <div class="proof-item">
+        <strong>200→50<span>ms</span></strong>
+        <div><b data-en="SaaS API response">SaaS API 응답 시간</b><span data-en="Braintrust · caching and SQL">Braintrust · 캐시 및 SQL 개선</span></div>
+      </div>
+    </section>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <h2 id="work-title" data-en="Selected work">대표 프로젝트</h2>
+          <p data-en="Production systems, a restaurant product and a paid client project.">실무 ERP, 매장용 제품, 유료 고객 프로젝트.</p>
+        </div>
+        <a class="text-link" href="projects.html" data-en="All projects ↗">전체 프로젝트 ↗</a>
+      </div>
+      <div class="featured-grid" id="featured">
+        <noscript><p>대표 프로젝트: <a href="work.html?id=milana">Milana ERP</a> · <a href="work.html?id=posboss">PosBoss</a> · <a href="work.html?id=pasarhalal">PasarHalal Korea</a>. <a href="https://github.com/Ismoiljon1101">GitHub</a></p></noscript>
+      </div>
+      <div class="explore-row">
+        <div><span class="mini-label" data-en="Applied AI & tooling">응용 AI · 개발 도구</span><strong data-en="Explore more work">다른 프로젝트 보기</strong></div>
+        <a href="work.html?id=medaccess">MedAccess AI <span>↗</span></a>
+        <a href="work.html?id=fishlinic">Fishlinic <span>↗</span></a>
+        <a href="work.html?id=sunnystep">Sunnystep <span>↗</span></a>
+      </div>
+    </section>
+    <section class="section wrap experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <div><h2 id="experience-title" data-en="Experience">경력</h2><p data-en="Product engineering and software development since 2021.">2021년부터 소프트웨어 개발 및 제품 엔지니어링.</p></div>
+        <a class="text-link" href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/ko.pdf" data-en-href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/en.pdf" data-en="Download résumé ↗">이력서 다운로드 ↗</a>
+      </div>
+      <div class="experience-layout">
+        <ol class="timeline">
+          <li><time data-en="Sep 2026 – now">2026.09 – 현재</time><div><strong>Milana Premium</strong><span data-en="Contract full-stack AI engineer">계약 풀스택 AI 엔지니어</span></div><p data-en="Manufacturing ERP, inventory correctness and executive app.">제조 ERP, 재고 정합성, 경영진 앱.</p></li>
+          <li><time data-en="Aug 2025 – Sep 2026">2025.08 – 2026.09</time><div><strong>Braintrust</strong><span data-en="Full-stack contract developer">풀스택 계약 개발자</span></div><p data-en="SaaS APIs, Redis and automated deployment.">SaaS API, Redis, 배포 자동화.</p></li>
+          <li><time data-en="Jul 2024 – Feb 2025">2024.07 – 2025.02</time><div><strong>Devex LLC</strong><span data-en="Lead full-stack instructor">풀스택 리드 강사</span></div><p data-en="5+ delivered projects and developer mentoring.">실무 프로젝트 5개 이상, 개발자 멘토링.</p></li>
+          <li><time data-en="Jul 2023 – Jun 2024">2023.07 – 2024.06</time><div><strong data-en="Sejong University">세종대학교</strong><span data-en="Web development teaching assistant">웹 개발 교육 조교</span></div><p data-en="Docker and API integration materials.">Docker 배포 및 API 연동 교재.</p></li>
+          <li><time data-en="Feb 2021 – Dec 2023">2021.02 – 2023.12</time><div><strong>NovaTech Solutions</strong><span data-en="Software developer">소프트웨어 개발자</span></div><p data-en="Business SaaS and customer web applications.">기업용 SaaS, 고객 웹 앱.</p></li>
+        </ol>
+        <aside class="toolkit">
+          <h3 data-en="Tools I use">기술 스택</h3>
+          <div class="stack-group"><span data-en="Backend">백엔드</span><b>TypeScript · NestJS · Python · FastAPI</b></div>
+          <div class="stack-group"><span data-en="Product UI">프로덕트 UI</span><b>React · Next.js · Expo</b></div>
+          <div class="stack-group"><span data-en="Data & delivery">데이터 · 배포</span><b>PostgreSQL · Redis · Docker · AWS</b></div>
+          <div class="stack-group"><span data-en="Applied AI">응용 AI</span><b>Tool calling · RAG · evaluation</b></div>
+        </aside>
+      </div>
+    </section>
+    <section class="contact-panel wrap" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="availability"><span class="live-dot"></span><span data-en="Open to engineering roles in Seoul and remote roles">서울 및 원격 엔지니어링 포지션 구직 중</span></p>
+        <h2 id="contact-title" data-en="Let's talk about your next system.">함께 만들 시스템에 대해 이야기해요.</h2>
+        <p class="contact-meta" data-en="Sejong University, double major in Business Administration and Computer Engineering · Bachelor's expected Feb 2027 · Korean KIIP 3 · English C1 · D-10 currently; E-7 sponsorship needed after graduation.">세종대학교 경영학·컴퓨터공학 복수전공 · 2027년 2월 학사 졸업 예정 · 한국어 KIIP 3 · 영어 C1 · 현재 D-10, 졸업 후 E-7 스폰서십 필요.</p>
+        <a class="contact-email" href="mailto:career@ismaildev.uz">career@ismaildev.uz <span>↗</span></a>
+      </div>
+      <div class="download-links">
+        <a href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/ko.pdf" data-en-href="https://ismoiljon1101.github.io/portfolio-deck/resume/v4/en.pdf"><span data-en="Published résumé v4 (PDF)">공개 이력서 v4 (PDF)</span><span>↗</span></a>
+        <a href="https://ismoiljon1101.github.io/portfolio-deck/ko.pdf" data-en-href="https://ismoiljon1101.github.io/portfolio-deck/en.pdf"><span data-en="Portfolio v6 (PDF)">포트폴리오 v6 (PDF)</span><span>↗</span></a>
+        <a href="https://github.com/Ismoiljon1101"><span>GitHub</span><span>↗</span></a>
+        <a href="https://www.linkedin.com/in/ismoiljonmasharipov/"><span>LinkedIn</span><span>↗</span></a>
+      </div>
     </section>
   </main>
-
-  <script>
-    (function () {
-      var els = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
-      var hrefEls = Array.prototype.slice.call(document.querySelectorAll('[data-en-href]'));
-      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-setlang]'));
-      var meta = document.querySelector('meta[name="description"]');
-      var titleKo = document.title;
-      var descKo = meta ? meta.getAttribute('content') : '';
-      var titleEn = 'Ismoiljon Masharipov · Full-stack & AI Engineer Portfolio';
-      var descEn = 'Portfolio of Ismoiljon Masharipov, a full-stack and AI engineer in Seoul. Problem, approach, and result for a fashion ERP and forecast platform, a restaurant POS, a halal marketplace, and clinical AI.';
-
-      function apply(lang, persist) {
-        document.documentElement.lang = lang;
-        els.forEach(function (el) {
-          if (!el.dataset.ko) el.dataset.ko = el.innerHTML;
-          el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.ko;
-        });
-        hrefEls.forEach(function (el) {
-          if (!el.dataset.koHref) el.dataset.koHref = el.getAttribute('href');
-          el.setAttribute('href', lang === 'en' ? el.dataset.enHref : el.dataset.koHref);
-        });
-        buttons.forEach(function (btn) {
-          btn.setAttribute('aria-pressed', String(btn.dataset.setlang === lang));
-        });
-        document.title = lang === 'en' ? titleEn : titleKo;
-        if (meta) meta.setAttribute('content', lang === 'en' ? descEn : descKo);
-        if (persist) {
-          try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
-        }
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () { apply(btn.dataset.setlang, true); });
-      });
-
-      var saved = null;
-      try { saved = localStorage.getItem('portfolio-lang'); } catch (e) {}
-      if (saved === 'en') apply('en', false);
-    })();
-  </script>
+  <footer class="site-footer wrap"><span>© 2026 Ismoiljon Masharipov</span><a href="projects.html" data-en="Explore projects →">프로젝트 둘러보기 →</a><a href="#main" data-en="Back to top ↑">맨 위로 ↑</a></footer>
 </body>
 </html>

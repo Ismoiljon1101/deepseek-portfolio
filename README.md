@@ -1,38 +1,34 @@
-# deepseek-portfolio
+# Ismoiljon Masharipov — portfolio
 
-Web version of Ismoiljon Masharipov's portfolio. Korean-first single page with an EN toggle, no build step.
+Korean-first, bilingual portfolio for a backend and full-stack engineer. Static HTML, CSS and a small data-driven JavaScript layer. GitHub Pages hosts the site without a build step.
 
-Live: https://ismoiljon1101.github.io/deepseek-portfolio/
+Live site: https://ismoiljon1101.github.io/deepseek-portfolio/
 
 ## Structure
 
-- Header + hero: open-to-work status, headline, 4 proof numbers, PDF/resume/GitHub links.
-- `01` Six case studies: MILANA Suite, PosBoss, PasarHalal Korea, MedAccess AI, Fishlinic, Allergy AI Companion. Each follows problem → approach → result, with role, period, team size, metrics, and screenshots/diagrams.
-- `02` Also built: AI/automation, product/commerce, infra/tools, plus early work.
-- `03` Experience timeline.
-- `04` Stack mapped to where each tool was actually used, and test/proof strip.
-- `05` Four working principles + AI working-style block.
-- Contact, visa/status facts, and document downloads.
+- `index.html` introduces the candidate, three featured projects, career timeline, skills and contact.
+- `projects.html` provides the full project gallery with category and search filtering.
+- `work.html?id=...` displays a shareable case study. Cases distinguish verified achievements, scope and project maturity.
+- `project-catalog.js` contains bilingual project descriptions, public proof links, actual screenshots and verified metrics.
+- `site.js` handles Korean/English localization, responsive project views and legacy project-link redirects.
+- `styles.css` contains visual tokens, desktop/mobile layouts, focus states, reduced-motion and print styles.
 
-## Files
+The résumé buttons point to the already published bilingual v4 résumé PDFs on the separate portfolio-deck repository. The portfolio PDF links point to its confirmed v6 release. Older portfolio/application PDFs remain historical assets and are not linked in the redesigned navigation.
 
-- `index.html`: content, inline KO/EN toggle, mobile nav, print-only table of contents.
-- `styles.css`: editorial warm-paper/ink/navy layout, responsive breakpoints, accessibility states, print rules (`@page A4`, cover + one case per page).
-- `assets/`: compressed screenshots, application PDFs, and `portfolio_ko.pdf` / `portfolio_en.pdf` generated from this page.
-- `.nojekyll`: disable Jekyll on GitHub Pages.
+## Study and design decisions — December 28, 2026
 
-## Edit
+The previous live homepage measured about 13,005 CSS pixels at 1280×720 and 25,325 at 390×844. It repeated evidence across long cases, work history, skills and working style. This revision establishes a quick recruiting path from the summary to selected work, then a separate searchable archive. A survey of 36 public GitHub repositories identified 18 credible project groups. Related backend, PWA and mobile repositories are grouped as one product; prototypes, delivered software and production work have distinct status labels. The homepage emphasizes Milana ERP, PosBoss and PasarHalal, while the full catalog includes applied AI, IoT and engineering tools. Existing product screenshots are used as actual UI evidence; the Milana diagram is a simplified conceptual illustration.
 
-Edit `index.html` and `styles.css`, commit, push to `main`. Pages redeploys in about a minute.
+Research references:
 
-Bilingual copy uses Korean as the default element text and `data-en="..."` for English. `data-en-href` swaps links (for example the portfolio PDF per language). The toggle stores the chosen language and updates `<html lang>` and the title.
+- [NN/g, scanning with descriptive headings](https://www.nngroup.com/articles/layer-cake-pattern-scanning/) and [scrolling and attention](https://www.nngroup.com/articles/scrolling-and-attention/): prioritize concise, easy-to-scan evidence.
+- [Toss AI engineering hiring](https://toss.im/career/job-detail?job_id=7825510003): describe ownership, technical decisions, results and measurement.
+- [Rauno Freiberg](https://rauno.me/), [Anthony Fu](https://antfu.me/projects), [Lee Dongwook](https://jojoldu.github.io/), and [Jo Hyunwoo](https://2jang.dev/): direct identity, clear project groupings and compact career summaries.
+- [Pretendard](https://github.com/orioncactus/pretendard) and [W3C Korean layout requirements](https://www.w3.org/TR/klreq/): readable Hangul/Latin hierarchy with deliberate wrapping.
+- [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [target-size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html): responsive layouts, keyboard access and comfortable controls.
 
-## PDFs
+## Maintain
 
-`portfolio_ko.pdf` (12 pages) and `portfolio_en.pdf` (13 pages) were rendered from the live HTML with Chromium print media and the print rules in `styles.css`: page 1 is a cover + contents, pages 2-7 are one case per page, then the other projects, experience, stack, working style, and contact.
+Edit the project catalog, update the résumé links when a newer public version is published, and verify both languages on desktop and mobile. Keep claims grounded in known evidence and explicitly label prototype, offline evaluation, self-reported metric or client-delivered status where applicable.
 
-Regenerate after content changes by serving `portfolio_v2/web` on `http://127.0.0.1:8770/`, switching language in the browser, emulating `print` media, and calling Playwright `page.pdf(prefer_css_page_size=True, print_background=True)`.
-
-## Research and design decisions
-
-See [`../PORTFOLIO_RESEARCH_2026-12-24.md`](../PORTFOLIO_RESEARCH_2026-12-24.md) for the Korean portfolio scan, sources, and what changed from the previous version.
+Serve the folder locally with `python -m http.server 8770`, then open `http://127.0.0.1:8770/`. Commit and push to `main` to update GitHub Pages.
