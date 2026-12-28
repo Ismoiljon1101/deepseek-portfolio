@@ -6,11 +6,12 @@ Live site: https://ismoiljon1101.github.io/deepseek-portfolio/
 
 ## Structure
 
-- `index.html` introduces the candidate, an interactive five-system project explorer, four featured projects, career timeline, skills and contact.
+- `index.html` introduces the candidate, a kinetic software architecture study, an animated five-project reel, career timeline, skills and contact.
 - `projects.html` provides the full project gallery with category and search filtering.
 - `work.html?id=...` displays a shareable case study. Cases distinguish verified achievements, scope and project maturity.
 - `project-catalog.js` contains bilingual project descriptions, public proof links, actual screenshots and verified metrics.
-- `site.js` handles Korean/English localization, project explorer selection, one-time section reveals, responsive project views and legacy project-link redirects.
+- `site.js` handles Korean/English localization, project reel selection and playback, motion preferences, scroll activity, responsive project views and legacy project-link redirects.
+- `system-visual.js` draws the original responsive software-architecture sculpture with projected 3D Canvas geometry and visible data pulses.
 - `styles.css` contains visual tokens, desktop/mobile layouts, focus states, reduced-motion and print styles.
 
 The résumé buttons point to the already published bilingual v4 résumé PDFs on the separate portfolio-deck repository. The portfolio PDF links point to its confirmed v6 release. Older portfolio/application PDFs remain historical assets and are not linked in the redesigned navigation.
@@ -35,6 +36,14 @@ The second research pass compared motion-led developer portfolios and Korean edi
 - [Studio fnt](https://studiofnt.com/) and [E Roon Kang's Typojanchi work](https://eroonkang.com/feature/typojanchi-2015): editorial composition and meaningful graphic navigation.
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [web.dev animation performance](https://web.dev/articles/animations-overview): expressive display typography and efficient motion with transforms and opacity.
 - [WCAG animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html): honor reduced-motion preferences.
+
+## Kinetic exhibition — animation-first revision
+
+The second design was too still after its initial reveals, especially when arriving at `#work` on a phone. The new art direction uses an ivory and cobalt editorial composition, contrasting display and italic typography, a continuously animated custom Canvas architecture study, and a project reel with image transitions, an animated progress rail and scroll-linked movement. Real project screenshots and documented architecture remain the evidence for each case. The reel stops when the visitor chooses a case, pauses while reading or when offscreen, and can be restarted using its playback control. A sticky motion control and the operating system's reduced-motion preference govern nonessential motion; the Canvas engine stops rendering when out of view or when the document is hidden.
+
+- [Emotion Agency's creator case study](https://tympanus.net/codrops/2026/12/18/emotion-agency/) and [Dondre Green's creator case study](https://tympanus.net/codrops/2025/01/07/case-study-dondre-green/): a recurring animated visual subject and distinct scrolling transitions.
+- [FAVE's Break the Frame](https://www.faveinc.com/work/break-the-frame) and [STUDIO-JT's b.stage](https://www.studio-jt.co.kr/en/work/bstage/): meaningful motion, visual clarity and real interface imagery.
+- [Web animation performance](https://web.dev/articles/animations-overview) and [WCAG pause, stop, hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html): visible, controllable motion that does not interfere with content.
 
 ## Maintain
 

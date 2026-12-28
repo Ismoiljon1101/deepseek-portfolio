@@ -6,15 +6,16 @@
   <meta name="description" content="이스모일존 마샤리포프 — 서울에서 제조 ERP, B2B SaaS, 풀스택 소프트웨어를 개발하는 엔지니어. 대표 프로젝트, 경력, 이력서.">
   <meta property="og:title" content="Ismoiljon Masharipov — Backend & Full-Stack Engineer">
   <meta property="og:description" content="Selected work in manufacturing ERP, restaurant systems, commerce and applied AI.">
-  <meta name="theme-color" content="#131311">
+  <meta name="theme-color" content="#f6f1e8">
   <title>이스모일존 마샤리포프 · 백엔드 & 풀스택 개발자</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=motion-20261228">
-  <script defer src="project-catalog.js?v=motion-20261228"></script>
-  <script defer src="site.js?v=motion-20261228"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=kinetic-20261228">
+  <script defer src="project-catalog.js?v=kinetic-20261228"></script>
+  <script defer src="site.js?v=kinetic-20261228"></script>
+  <script defer src="system-visual.js?v=kinetic-20261228"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main" data-en="Skip to content">본문으로 이동</a>
@@ -28,6 +29,7 @@
         <a href="#work" data-en="Work">프로젝트</a>
         <a href="#experience" data-en="Experience">경력</a>
         <a href="#contact" data-en="Contact">연락</a>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" aria-label="애니메이션 재생"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">모션</span></button>
       </nav>
       <div class="header-actions">
         <div class="locale" role="group" aria-label="언어 선택" data-en-aria="Language">
@@ -57,33 +59,14 @@
           <a class="button button-outline" href="mailto:career@ismaildev.uz" data-en="Get in touch">연락하기</a>
         </div>
       </div>
-      <section class="system-switchboard" aria-labelledby="switchboard-title">
-        <div class="switchboard-heading">
-          <h2 id="switchboard-title" data-en="Explore my systems">개발 시스템 둘러보기</h2>
-          <a href="projects.html" data-en="Full index ↗">전체 목록 ↗</a>
+      <figure class="kinetic-figure">
+        <div class="kinetic-field">
+          <div class="kinetic-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <canvas id="system-visual" role="img" aria-label="요청이 여러 계층의 서비스와 데이터베이스를 통과하는 움직이는 소프트웨어 구조" data-en-aria="Animated architectural study of a request traveling through software layers and data services"></canvas>
+          <div class="kinetic-caption"><span data-en="Software architecture study">소프트웨어 구조 연구</span><span class="kinetic-status"><i aria-hidden="true"></i><span data-en="In motion">작동 중</span></span></div>
         </div>
-        <div class="switchboard-body">
-          <div class="system-select" role="group" aria-label="시스템 선택" data-en-aria="Select a system">
-            <button type="button" data-showcase="milana" aria-pressed="false" aria-controls="showcase-preview"><b>ERP</b><span data-en="Factory">제조</span></button>
-            <button type="button" data-showcase="posboss" aria-pressed="true" aria-controls="showcase-preview"><b>POS</b><span data-en="Commerce">매장</span></button>
-            <button type="button" data-showcase="medaccess" aria-pressed="false" aria-controls="showcase-preview"><b>AI</b><span data-en="Health">헬스케어</span></button>
-            <button type="button" data-showcase="fishlinic" aria-pressed="false" aria-controls="showcase-preview"><b>IoT</b><span data-en="Devices">센서 · 제어</span></button>
-            <button type="button" data-showcase="url-checker" aria-pressed="false" aria-controls="showcase-preview"><b>TOOLS</b><span data-en="Dev tools">개발 도구</span></button>
-          </div>
-          <svg class="signal-rail" viewBox="0 0 64 250" preserveAspectRatio="none" aria-hidden="true">
-            <path data-route="milana" pathLength="1" d="M0 25 H16 V125 H64"/>
-            <path data-route="posboss" pathLength="1" d="M0 75 H24 V125 H64" class="is-selected"/>
-            <path data-route="medaccess" pathLength="1" d="M0 125 H64"/>
-            <path data-route="fishlinic" pathLength="1" d="M0 175 H24 V125 H64"/>
-            <path data-route="url-checker" pathLength="1" d="M0 225 H16 V125 H64"/>
-            <circle cx="62" cy="125" r="3"/>
-          </svg>
-          <div class="showcase-preview" id="showcase-preview" aria-live="polite">
-            <div class="showcase-media"><div class="project-visual landscape"><img src="assets/pos-hero.jpg" width="1600" height="1000" alt="PosBoss 매장 POS 제품 화면" fetchpriority="high"></div></div>
-            <div class="showcase-caption"><div><h3>PosBoss</h3><p>6,000+ · 초기 버전 누적 주문 (자체 집계)</p></div><a href="work.html?id=posboss" data-en="View ↗">보기 ↗</a></div>
-          </div>
-        </div>
-      </section>
+        <figcaption class="kinetic-foot"><span data-en="Request">요청</span><span aria-hidden="true">→</span><span data-en="Service">서비스</span><span aria-hidden="true">→</span><span data-en="State">데이터</span><span aria-hidden="true">→</span><span data-en="Response">응답</span><a href="#work" data-en="Explore work ↘">프로젝트 ↘</a></figcaption>
+      </figure>
     </section>
     <section class="proof-strip wrap" aria-label="주요 성과" data-en-aria="Selected results">
       <div class="proof-item">
@@ -100,17 +83,35 @@
       </div>
     </section>
     </div>
-    <section class="section wrap" id="work" aria-labelledby="work-title">
+    <section class="section wrap work-section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <div>
-          <h2 id="work-title" data-en="Selected systems.">대표 시스템.</h2>
-          <p data-en="Manufacturing, local-first commerce, healthcare AI and connected devices.">제조, 로컬 퍼스트 커머스, 헬스케어 AI, 연결형 기기.</p>
+          <h2 id="work-title" data-en="Work in motion.">움직이는 프로젝트.</h2>
+          <p data-en="Explore the products, research and tools behind my engineering work.">직접 개발한 제품, 연구 및 개발 도구를 만나보세요.</p>
         </div>
         <a class="text-link" href="projects.html" data-en="All projects ↗">전체 프로젝트 ↗</a>
       </div>
-      <div class="featured-grid" id="featured">
-        <noscript><p><a href="work.html?id=milana">Milana ERP</a> · <a href="work.html?id=posboss">PosBoss</a> · <a href="work.html?id=medaccess">MedAccess AI</a> · <a href="work.html?id=fishlinic">Fishlinic</a> · <a href="https://github.com/Ismoiljon1101">GitHub</a></p></noscript>
+      <div class="project-reel" id="project-reel" data-project="posboss" data-autoplay="idle">
+        <div class="reel-display">
+          <div class="reel-stage" id="reel-stage" aria-label="프로젝트 화면" data-en-aria="Project artwork">
+            <div class="reel-art" id="reel-art"><div class="project-visual landscape"><img src="assets/pos-hero.jpg" width="1600" height="1000" alt="PosBoss POS 화면"></div></div>
+            <div class="reel-pulse" aria-hidden="true"></div>
+            <div class="reel-position" id="reel-position" aria-hidden="true">01 / 05</div>
+          </div>
+          <div class="reel-controls" aria-label="프로젝트 재생 컨트롤" data-en-aria="Project playback controls">
+            <button type="button" class="reel-arrow" data-reel-step="-1" aria-label="이전 프로젝트" data-en-aria="Previous project">←</button>
+            <div class="reel-progress" id="reel-progress" aria-hidden="true"><span></span></div>
+            <button type="button" class="reel-player" data-reel-play aria-pressed="true" aria-label="프로젝트 자동 재생"><span class="reel-play-icon" aria-hidden="true"></span><span class="reel-play-label">자동 재생</span></button>
+            <button type="button" class="reel-arrow" data-reel-step="1" aria-label="다음 프로젝트" data-en-aria="Next project">→</button>
+          </div>
+        </div>
+        <div class="reel-info">
+          <div class="reel-detail" id="reel-detail"><p class="project-status">매장 도입 · 제품 개발</p><h3>PosBoss</h3><p>기존 매장 PC와 LAN 프린터를 위한 오프라인 우선 POS.</p><div class="reel-evidence"><strong>6,000+</strong><span>초기 버전 누적 주문 (자체 집계)</span></div><a class="button button-dark" href="work.html?id=posboss">구현 사례 보기 ↗</a></div>
+          <div class="reel-index" id="reel-index" role="group" aria-label="프로젝트 선택" data-en-aria="Select a project"></div>
+          <p class="visually-hidden" id="reel-announcement" aria-live="polite"></p>
+        </div>
       </div>
+      <noscript><p><a href="work.html?id=milana">Milana ERP</a> · <a href="work.html?id=posboss">PosBoss</a> · <a href="work.html?id=medaccess">MedAccess AI</a> · <a href="work.html?id=fishlinic">Fishlinic</a> · <a href="work.html?id=url-checker">Async URL Checker</a></p></noscript>
       <div class="explore-row">
         <div><strong data-en="More systems">다른 시스템</strong><a href="projects.html" class="text-link" data-en="Full project index ↗">전체 프로젝트 ↗</a></div>
         <a href="work.html?id=pasarhalal">PasarHalal <span>↗</span></a>

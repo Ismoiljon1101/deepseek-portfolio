@@ -5,7 +5,10 @@
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
   const hashAliases = { more: "projects.html", stack: "#experience", how: "#experience" };
-  const featuredIds = ["milana", "posboss", "medaccess", "fishlinic"];
+  const reelIds = ["posboss", "milana", "medaccess", "fishlinic", "url-checker"];
+  const reelProjects = reelIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
+  const reel = document.getElementById("project-reel");
+  const reelInterval = 5800;
   const staticCopy = Array.from(document.querySelectorAll("[data-en]")).map(element => ({element, ko: element.textContent, en: element.dataset.en}));
   const staticAttributes = [
     ["data-en-href", "href", "enHref"],
@@ -22,7 +25,17 @@
 
   let language = savedLanguage();
   let activeFilter = "all";
-  let activeShowcase = "posboss";
+  let reelIndex = 0;
+  let reelAutoplay = true;
+  let reelVisible = false;
+  let reelHovered = false;
+  let reelFocused = false;
+  let reelTimer;
+  let scrollFrame;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let motionChoice = null;
+  try { motionChoice = localStorage.getItem("portfolio-motion"); } catch { /* Optional storage. */ }
+  let motionEnabled = motionChoice === "on" || (motionChoice !== "off" && !reducedMotion.matches);
 
   const labels = {
     details: {ko: "구현 사례 보기", en: "View case study"},
@@ -37,7 +50,12 @@
     projects: {ko: "개 프로젝트", en: " projects"},
     noResults: {ko: "일치하는 프로젝트가 없습니다. 다른 검색어 또는 분류를 선택하세요.", en: "No projects match. Try a different search or category."},
     notFound: {ko: "프로젝트를 찾을 수 없습니다.", en: "Project not found."},
-    showcaseLink: {ko: "보기 ↗", en: "View ↗"},
+    motion: {ko: "모션", en: "Motion"},
+    motionPause: {ko: "모션 일시 정지", en: "Pause motion"},
+    motionPlay: {ko: "모션 재생", en: "Play motion"},
+    autoplay: {ko: "프로젝트 자동 재생", en: "Project autoplay"},
+    reelPause: {ko: "일시 정지", en: "Pause reel"},
+    reelPlay: {ko: "재생", en: "Play reel"},
     previous: {ko: "← 이전 프로젝트", en: "← Previous project"},
     next: {ko: "다음 프로젝트 →", en: "Next project →"}
   };
@@ -76,44 +94,103 @@
     return p.metric ? '<div class="project-metric"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>' : "";
   }
 
-  function card(p, featured = false) {
-    const artwork = featured || p.image || p.flow ? visual(p, featured) : "";
-    const status = featured && p.featureStatus ? p.featureStatus : p.status;
-    const summary = featured && p.featureSummary ? p.featureSummary : p.summary;
-    const linkText = featured ? label("details") : label("detailsCompact");
+  function card(p) {
+    const artwork = p.image || p.flow ? visual(p) : "";
+    const linkText = label("detailsCompact");
     return '<article class="project-card ' + (artwork ? "with-visual" : "") + '" data-project="' + escape(p.id) + '">' + artwork +
-      '<div class="project-body"><p class="project-status">' + escape(local(status)) + '</p>' +
+      '<div class="project-body"><p class="project-status">' + escape(local(p.status)) + '</p>' +
       '<h3 class="project-title"><a href="' + projectUrl(p.id) + '">' + escape(p.title) + '</a></h3>' +
-      '<p class="project-desc">' + escape(local(summary)) + '</p>' + metric(p) +
-      renderTags(p.stack, featured ? 3 : 4) + '</div><a class="card-link" href="' + projectUrl(p.id) +
+      '<p class="project-desc">' + escape(local(p.summary)) + '</p>' + metric(p) +
+      renderTags(p.stack, 4) + '</div><a class="card-link" href="' + projectUrl(p.id) +
       '" aria-label="' + escape(p.title + " — " + linkText) + '">' + escape(linkText) + '<span aria-hidden="true">→</span></a></article>';
   }
 
   function renderHome() {
-    const target = document.getElementById("featured");
-    if (!target) return;
-    target.innerHTML = featuredIds.map(id => projects.find(project => project.id === id)).filter(Boolean).map(project => card(project, true)).join("");
+    if (!reel) return;
     const count = document.getElementById("project-count");
     if (count) count.textContent = projects.length;
-    renderShowcase();
+    document.getElementById("reel-index").innerHTML = reelProjects.map((project, index) =>
+      '<button type="button" data-reel-index="' + index + '" aria-pressed="' + (index === reelIndex) + '" aria-controls="reel-stage reel-detail"><span>' +
+      String(index + 1).padStart(2, "0") + '</span><b>' + escape(project.title) + '</b><i aria-hidden="true">↗</i></button>').join("");
+    renderReel();
   }
 
-  function renderShowcase(animate = false) {
-    const preview = document.getElementById("showcase-preview");
-    const project = projects.find(item => item.id === activeShowcase);
-    if (!preview || !project) return;
-    document.querySelectorAll("[data-showcase]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.showcase === project.id)));
-    document.querySelectorAll("[data-route]").forEach(path => {
-      const selected = path.dataset.route === project.id;
-      path.classList.toggle("is-selected", selected);
-      if (selected && path.nextElementSibling?.matches("[data-route]")) {
-        path.parentElement.insertBefore(path, path.parentElement.querySelector("circle"));
-      }
+  function renderReel(animate = false, announce = false) {
+    const project = reelProjects[reelIndex];
+    if (!reel || !project) return;
+    reel.dataset.project = project.id;
+    reel.querySelectorAll("[data-reel-index]").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.reelIndex) === reelIndex)));
+    const art = document.getElementById("reel-art");
+    art.innerHTML = visual(project, true);
+    if (animate && motionEnabled) art.firstElementChild?.classList.add("reel-art-enter");
+    document.getElementById("reel-position").textContent = String(reelIndex + 1).padStart(2, "0") + " / " + String(reelProjects.length).padStart(2, "0");
+    const evidence = project.metric ? '<div class="reel-evidence"><strong>' + escape(project.metric.value) + '</strong><span>' + escape(local(project.metric)) + '</span></div>' : "";
+    const detail = document.getElementById("reel-detail");
+    detail.innerHTML = '<p class="project-status">' + escape(local(project.featureStatus || project.status)) + '</p><h3>' + escape(project.title) + '</h3><p>' +
+      escape(local(project.featureSummary || project.summary)) + '</p>' + evidence + renderTags(project.stack, 3) + '<a class="button button-dark" href="' + projectUrl(project.id) + '">' + escape(label("details")) + ' ↗</a>';
+    if (animate && motionEnabled) detail.querySelector("h3")?.animate([{ transform: "translateY(18px)", opacity: .35 }, { transform: "translateY(0)", opacity: 1 }], { duration: 620, easing: "cubic-bezier(.16,1,.3,1)" });
+    if (announce) document.getElementById("reel-announcement").textContent = project.title + " · " + local(project.status);
+    updateReelPlayback();
+  }
+
+  function updateReelPlayback() {
+    if (!reel) return;
+    clearTimeout(reelTimer);
+    const autoplayEnabled = motionEnabled && reelAutoplay;
+    const button = reel.querySelector("[data-reel-play]");
+    button.setAttribute("aria-pressed", String(autoplayEnabled));
+    button.setAttribute("aria-label", label("autoplay"));
+    button.querySelector(".reel-play-label").textContent = label(autoplayEnabled ? "reelPause" : "reelPlay");
+    reel.dataset.autoplay = "idle";
+    if (!autoplayEnabled || !reelVisible || reelHovered || reelFocused || document.hidden || reelProjects.length < 2) return;
+    document.getElementById("reel-progress").replaceChildren(document.createElement("span"));
+    reel.dataset.autoplay = "running";
+    reelTimer = setTimeout(() => {
+      if (!motionEnabled || document.hidden || !reelVisible || reelHovered || reelFocused) return;
+      reelIndex = (reelIndex + 1) % reelProjects.length;
+      renderReel(true);
+    }, reelInterval);
+  }
+
+  function selectReel(index) {
+    if (!reelProjects.length) return;
+    reelAutoplay = false;
+    reelIndex = (index + reelProjects.length) % reelProjects.length;
+    renderReel(true, true);
+  }
+
+  function applyMotion() {
+    motionEnabled = motionChoice === "on" || (motionChoice !== "off" && !reducedMotion.matches);
+    document.documentElement.dataset.motion = motionEnabled ? "playing" : "paused";
+    document.querySelectorAll("[data-motion-toggle]").forEach(button => {
+      button.setAttribute("aria-pressed", String(motionEnabled));
+      button.setAttribute("aria-label", label("motion"));
+      button.title = label(motionEnabled ? "motionPause" : "motionPlay");
+      button.querySelector(".motion-label").textContent = label("motion");
     });
-    const evidence = project.metric ? project.metric.value + " · " + local(project.metric) : local(project.status);
-    preview.innerHTML = '<div class="showcase-media' + (animate ? ' showcase-enter' : '') + '">' + visual(project, true) + '</div>' +
-      '<div class="showcase-caption"><div><h3>' + escape(project.title) + '</h3><p>' + escape(evidence) + '</p></div>' +
-      '<a href="' + projectUrl(project.id) + '" aria-label="' + escape(project.title + " — " + label("details")) + '">' + escape(label("showcaseLink")) + '</a></div>';
+    const kineticStatus = document.querySelector(".kinetic-status span");
+    if (kineticStatus) kineticStatus.textContent = motionEnabled ? (language === "ko" ? "작동 중" : "In motion") : (language === "ko" ? "정지" : "Paused");
+    if (!motionEnabled) {
+      document.querySelectorAll(".reel-detail h3").forEach(element => element.getAnimations?.().forEach(animation => animation.cancel()));
+      document.getElementById("reel-stage")?.style.setProperty("--reel-offset", "0px");
+    }
+    document.dispatchEvent(new CustomEvent("portfolio:motion", {detail: {enabled: motionEnabled}}));
+    updateReelPlayback();
+  }
+
+  function setMotionChoice(enabled) {
+    motionChoice = enabled ? "on" : "off";
+    try { localStorage.setItem("portfolio-motion", motionChoice); } catch { /* Optional storage. */ }
+    applyMotion();
+  }
+
+  function updateScrollMotion() {
+    scrollFrame = undefined;
+    if (!motionEnabled || !reelVisible || !reel) return;
+    const stage = document.getElementById("reel-stage");
+    const rect = stage.getBoundingClientRect();
+    const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / innerHeight));
+    stage.style.setProperty("--reel-offset", (progress * 28).toFixed(2) + "px");
   }
 
   function renderArchive() {
@@ -177,15 +254,13 @@
       document.title = language === "ko" ? "프로젝트 · Ismoiljon Masharipov" : "Projects · Ismoiljon Masharipov";
       renderArchive();
     } else renderDetail();
+    applyMotion();
     try { localStorage.setItem("portfolio-language", language); } catch { /* Storage is optional. */ }
   }
 
   document.querySelectorAll("[data-locale]").forEach(button => button.addEventListener("click", () => applyLanguage(button.dataset.locale)));
-  document.querySelectorAll("[data-showcase]").forEach(button => button.addEventListener("click", () => {
-    if (button.dataset.showcase === activeShowcase) return;
-    activeShowcase = button.dataset.showcase;
-    renderShowcase(true);
-  }));
+  document.querySelectorAll("[data-motion-toggle]").forEach(button => button.addEventListener("click", () => setMotionChoice(!motionEnabled)));
+  reducedMotion.addEventListener?.("change", applyMotion);
   document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
     renderArchive();
@@ -208,14 +283,41 @@
     }
   }
   applyLanguage(language);
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reel) {
+    reelProjects.forEach(project => { if (project.image) { const image = new Image(); image.src = project.image.src; } });
+    reel.addEventListener("click", event => {
+      const choice = event.target.closest("[data-reel-index]");
+      const step = event.target.closest("[data-reel-step]");
+      if (choice) selectReel(Number(choice.dataset.reelIndex));
+      else if (step) selectReel(reelIndex + Number(step.dataset.reelStep));
+      else if (event.target.closest("[data-reel-play]")) {
+        reelAutoplay = !(motionEnabled && reelAutoplay);
+        if (reelAutoplay && !motionEnabled) setMotionChoice(true);
+        else updateReelPlayback();
+      }
+    });
+    const reelInfo = reel.querySelector(".reel-info");
+    reelInfo.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") { reelHovered = true; updateReelPlayback(); } });
+    reelInfo.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") { reelHovered = false; updateReelPlayback(); } });
+    reel.addEventListener("focusin", event => { reelFocused = !event.target.closest("[data-reel-play]"); updateReelPlayback(); });
+    reel.addEventListener("focusout", event => { if (!reel.contains(event.relatedTarget)) { reelFocused = false; updateReelPlayback(); } });
+    document.addEventListener("visibilitychange", updateReelPlayback);
+    window.addEventListener("scroll", () => { if (motionEnabled && reelVisible && scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollMotion); }, {passive: true});
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        reelVisible = entries[0].isIntersecting;
+        reel.classList.toggle("is-visible", reelVisible);
+        updateScrollMotion();
+        updateReelPlayback();
+      }, {threshold: 0.08}).observe(reel);
+    } else { reelVisible = true; reel.classList.add("is-visible"); updateReelPlayback(); }
+  }
+  if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("reveal-once");
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle("section-arrive", entry.isIntersecting);
       });
-    }, {threshold: 0.15});
-    document.querySelectorAll(".featured-grid .project-card, .explore-row, .experience, .contact-panel").forEach(element => observer.observe(element));
+    }, {threshold: 0.06});
+    document.querySelectorAll(".work-section, .experience, .contact-panel").forEach(element => observer.observe(element));
   }
 })();
