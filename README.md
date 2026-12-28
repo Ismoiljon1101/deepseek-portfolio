@@ -6,15 +6,15 @@ Live site: https://ismoiljon1101.github.io/deepseek-portfolio/
 
 ## Structure
 
-- `index.html` introduces the candidate, a kinetic software architecture study, an animated five-project reel, career timeline, skills and contact.
-- `projects.html` provides the full project gallery with category and search filtering.
-- `work.html?id=...` displays a shareable case study. Cases distinguish verified achievements, scope and project maturity.
-- `project-catalog.js` contains bilingual project descriptions, public proof links, actual screenshots and verified metrics.
-- `site.js` handles Korean/English localization, project reel selection and playback, motion preferences, scroll activity, responsive project views and legacy project-link redirects.
-- `system-visual.js` draws the original responsive software-architecture sculpture with projected 3D Canvas geometry and visible data pulses.
+- `index.html` introduces the candidate through three PosBoss interfaces, six image-led case studies, career experience, engineering strengths and contact.
+- `projects.html` provides a curated, searchable project gallery with category filtering.
+- `work.html?id=...` displays a shareable case study with screenshots, architecture figures, ownership, implementation choices and outcomes.
+- `project-catalog.js` contains bilingual case descriptions, evidence links, media captions and business context. Set `showInIndex: false` to retain an older direct case link while hiding it from the public project index.
+- `site.js` handles Korean/English localization, image-led case rendering, motion preferences, scroll reveals, responsive project views and legacy project-link redirects.
+- `assets/projects/` contains optimized product screenshots and bilingual published architecture figures.
 - `styles.css` contains visual tokens, desktop/mobile layouts, focus states, reduced-motion and print styles.
 
-The résumé buttons point to the already published bilingual v4 résumé PDFs on the separate portfolio-deck repository. The portfolio PDF links point to its confirmed v6 release. Older portfolio/application PDFs remain historical assets and are not linked in the redesigned navigation.
+The résumé and portfolio buttons point to the current published bilingual PDFs on the separate portfolio-deck repository. Update those targets when a new release is published.
 
 ## Study and design decisions — December 28, 2026
 
@@ -44,6 +44,16 @@ The second design was too still after its initial reveals, especially when arriv
 - [Emotion Agency's creator case study](https://tympanus.net/codrops/2026/12/18/emotion-agency/) and [Dondre Green's creator case study](https://tympanus.net/codrops/2025/01/07/case-study-dondre-green/): a recurring animated visual subject and distinct scrolling transitions.
 - [FAVE's Break the Frame](https://www.faveinc.com/work/break-the-frame) and [STUDIO-JT's b.stage](https://www.studio-jt.co.kr/en/work/bstage/): meaningful motion, visual clarity and real interface imagery.
 - [Web animation performance](https://web.dev/articles/animations-overview) and [WCAG pause, stop, hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html): visible, controllable motion that does not interfere with content.
+
+## Product evidence — current design
+
+Six independent project checks produced new local demonstration captures for MedAccess AI and Fishlinic, recovered owner-published historical interface images for PosBoss, PasarHalal and Meditech, and recovered published Milana manufacturing and ERP architecture figures. The selected galleries contain 21 actual interface screenshots and five architecture figures (each available in English and Korean), including 14 screenshots captured in the local demonstration runs. Customer and operational values in the previously published PosBoss owner screen are obscured. Medical demonstrations use synthetic inputs, aquarium runs use simulated sensors, and captions identify demonstrations and historical images. Milana's company context comes from its public company profile. Fresh PosBoss and Milana screens require an authorized demo environment. PasarHalal's public endpoint and Meditech's live endpoint were unavailable during the checks.
+
+The homepage prioritizes business context, end-to-end product flows, personal ownership and consequential engineering decisions. Earlier exercises are excluded from discovery, and the case pages preserve evidence provenance. Screen entrances use transform and opacity; the motion control and reduced-motion preference suppress nonessential animation.
+
+- [Instrument, Nike SNKRS](https://www.instrument.com/work/snkrs) and [Salesforce+](https://www.instrument.com/work/salesforce-plus/): show the product and the user's workflow through its interfaces.
+- [Vercel, Extra Space Storage](https://vercel.com/customers/extra-space-storages-build-times-became-17x-faster-with-vercel): contextualize technical improvements within the business.
+- [Milana Premium](https://milanapremium.uz/): company-reported scale of the manufacturing setting.
 
 ## Maintain
 

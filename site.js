@@ -5,10 +5,9 @@
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
   const hashAliases = { more: "projects.html", stack: "#experience", how: "#experience" };
-  const reelIds = ["posboss", "milana", "medaccess", "fishlinic", "url-checker"];
-  const reelProjects = reelIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
-  const reel = document.getElementById("project-reel");
-  const reelInterval = 5800;
+  const featuredIds = ["posboss", "milana", "pasarhalal", "medaccess", "fishlinic", "meditech"];
+  const featuredProjects = featuredIds.map(id => projects.find(project => project.id === id)).filter(Boolean);
+  const listedProjects = [...featuredProjects, ...projects.filter(project => project.showInIndex !== false && !featuredIds.includes(project.id))];
   const staticCopy = Array.from(document.querySelectorAll("[data-en]")).map(element => ({element, ko: element.textContent, en: element.dataset.en}));
   const staticAttributes = [
     ["data-en-href", "href", "enHref"],
@@ -25,13 +24,7 @@
 
   let language = savedLanguage();
   let activeFilter = "all";
-  let reelIndex = 0;
-  let reelAutoplay = true;
-  let reelVisible = false;
-  let reelHovered = false;
-  let reelFocused = false;
-  let reelTimer;
-  let scrollFrame;
+  let featureObserver;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let motionChoice = null;
   try { motionChoice = localStorage.getItem("portfolio-motion"); } catch { /* Optional storage. */ }
@@ -41,21 +34,21 @@
     details: {ko: "구현 사례 보기", en: "View case study"},
     detailsCompact: {ko: "프로젝트 보기", en: "View project"},
     all: {ko: "전체 프로젝트", en: "All projects"},
-    problem: {ko: "문제", en: "Problem"},
-    approach: {ko: "구현 방식", en: "Implementation"},
-    result: {ko: "검증 및 결과", en: "Evidence & results"},
-    limit: {ko: "검증 범위", en: "Scope & limitations"},
+    problem: {ko: "업무 배경", en: "Business context"},
+    approach: {ko: "엔지니어링 및 아키텍처", en: "Engineering & architecture"},
+    result: {ko: "납품 및 성과", en: "Delivery & impact"},
+    limit: {ko: "검증 범위", en: "Scope & evidence"},
     stack: {ko: "기술 스택", en: "Technology"},
-    proof: {ko: "주요 성과", en: "Selected evidence"},
+    proof: {ko: "규모 및 성과", en: "Scale & impact"},
+    screenshots: {ko: "제품 화면", en: "Product screens"},
+    architecture: {ko: "시스템 설계", en: "System design"},
+    fullImage: {ko: "원본 이미지 열기", en: "Open full-size image"},
     projects: {ko: "개 프로젝트", en: " projects"},
     noResults: {ko: "일치하는 프로젝트가 없습니다. 다른 검색어 또는 분류를 선택하세요.", en: "No projects match. Try a different search or category."},
     notFound: {ko: "프로젝트를 찾을 수 없습니다.", en: "Project not found."},
     motion: {ko: "모션", en: "Motion"},
     motionPause: {ko: "모션 일시 정지", en: "Pause motion"},
     motionPlay: {ko: "모션 재생", en: "Play motion"},
-    autoplay: {ko: "프로젝트 자동 재생", en: "Project autoplay"},
-    reelPause: {ko: "일시 정지", en: "Pause reel"},
-    reelPlay: {ko: "재생", en: "Play reel"},
     previous: {ko: "← 이전 프로젝트", en: "← Previous project"},
     next: {ko: "다음 프로젝트 →", en: "Next project →"}
   };
@@ -78,7 +71,7 @@
     if (p.image) {
       let portrait = p.image.kind === "portrait";
       return '<div class="project-visual ' + (portrait ? "portrait" : "landscape") + '"><img src="' +
-        escape(p.image.src) + '" alt="' + escape(local(p.image.alt)) + '"' + (eager ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async"></div>';
+        escape(local(p.image.src)) + '" alt="' + escape(local(p.image.alt)) + '"' + (eager ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async"></div>';
     }
     if (p.metric) {
       return '<div class="project-visual metric-visual"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>';
@@ -91,7 +84,8 @@
   }
 
   function metric(p) {
-    return p.metric ? '<div class="project-metric"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>' : "";
+    if (p.metric) return '<div class="project-metric"><strong>' + escape(p.metric.value) + '</strong><span>' + escape(local(p.metric)) + '</span></div>';
+    return p.highlight ? '<p class="project-highlight">' + escape(local(p.highlight)) + '</p>' : "";
   }
 
   function card(p) {
@@ -105,58 +99,36 @@
       '" aria-label="' + escape(p.title + " — " + linkText) + '">' + escape(linkText) + '<span aria-hidden="true">→</span></a></article>';
   }
 
+  function featureArtwork(project) {
+    if (project.id === "milana" && project.gallery?.[0]) {
+      const workflow = project.gallery[0];
+      return '<div class="enterprise-artwork"><div class="enterprise-scale"><div><strong>3</strong><span>' + (language === "ko" ? "생산 공장" : "production plants") + '</span></div><div><strong>18,000</strong><span>' + (language === "ko" ? "일일 완제품 생산" : "garments per day") + '</span></div></div><figure><img src="' + escape(local(workflow.src)) + '" alt="' + escape(local(workflow.alt)) + '" loading="lazy"></figure><p>' + (language === "ko" ? "회사 공개 규모 · 제조 ERP 업무 흐름" : "Company-reported scale · manufacturing ERP workflow") + '</p></div>';
+    }
+    if (!project.image) return visual(project);
+    const photos = (project.gallery || []).filter(item => item.kind === "portrait");
+    const secondary = project.image.kind === "portrait" ? photos.slice(0, 2) : photos.slice(0, 1);
+    const items = [project.image, ...secondary];
+    const layout = project.image.kind === "portrait" ? "phone-spread" : secondary.length ? "desktop-plus-phone" : "single-screen";
+    return '<div class="case-artwork ' + layout + '">' + items.map(item => '<figure><img src="' + escape(local(item.src)) + '" alt="' + escape(local(item.alt)) + '" loading="lazy" decoding="async"></figure>').join("") + '</div>';
+  }
+
+  function featureCard(project) {
+    return '<article class="case-card" data-project="' + escape(project.id) + '"><a class="case-cover" href="' + projectUrl(project.id) + '" aria-label="' + escape(project.title + " — " + label("details")) + '">' +
+      featureArtwork(project) + '</a><div class="case-copy"><p class="project-status">' + escape(local(project.featureStatus || project.status)) + '</p><h3><a href="' + projectUrl(project.id) + '">' + escape(project.title) + ' <span aria-hidden="true">↗</span></a></h3><p>' +
+      escape(local(project.featureSummary || project.summary)) + '</p>' + metric(project) + '</div></article>';
+  }
+
   function renderHome() {
-    if (!reel) return;
-    const count = document.getElementById("project-count");
-    if (count) count.textContent = projects.length;
-    document.getElementById("reel-index").innerHTML = reelProjects.map((project, index) =>
-      '<button type="button" data-reel-index="' + index + '" aria-pressed="' + (index === reelIndex) + '" aria-controls="reel-stage reel-detail"><span>' +
-      String(index + 1).padStart(2, "0") + '</span><b>' + escape(project.title) + '</b><i aria-hidden="true">↗</i></button>').join("");
-    renderReel();
-  }
-
-  function renderReel(animate = false, announce = false) {
-    const project = reelProjects[reelIndex];
-    if (!reel || !project) return;
-    reel.dataset.project = project.id;
-    reel.querySelectorAll("[data-reel-index]").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.reelIndex) === reelIndex)));
-    const art = document.getElementById("reel-art");
-    art.innerHTML = visual(project, true);
-    if (animate && motionEnabled) art.firstElementChild?.classList.add("reel-art-enter");
-    document.getElementById("reel-position").textContent = String(reelIndex + 1).padStart(2, "0") + " / " + String(reelProjects.length).padStart(2, "0");
-    const evidence = project.metric ? '<div class="reel-evidence"><strong>' + escape(project.metric.value) + '</strong><span>' + escape(local(project.metric)) + '</span></div>' : "";
-    const detail = document.getElementById("reel-detail");
-    detail.innerHTML = '<p class="project-status">' + escape(local(project.featureStatus || project.status)) + '</p><h3>' + escape(project.title) + '</h3><p>' +
-      escape(local(project.featureSummary || project.summary)) + '</p>' + evidence + renderTags(project.stack, 3) + '<a class="button button-dark" href="' + projectUrl(project.id) + '">' + escape(label("details")) + ' ↗</a>';
-    if (animate && motionEnabled) detail.querySelector("h3")?.animate([{ transform: "translateY(18px)", opacity: .35 }, { transform: "translateY(0)", opacity: 1 }], { duration: 620, easing: "cubic-bezier(.16,1,.3,1)" });
-    if (announce) document.getElementById("reel-announcement").textContent = project.title + " · " + local(project.status);
-    updateReelPlayback();
-  }
-
-  function updateReelPlayback() {
-    if (!reel) return;
-    clearTimeout(reelTimer);
-    const autoplayEnabled = motionEnabled && reelAutoplay;
-    const button = reel.querySelector("[data-reel-play]");
-    button.setAttribute("aria-pressed", String(autoplayEnabled));
-    button.setAttribute("aria-label", label("autoplay"));
-    button.querySelector(".reel-play-label").textContent = label(autoplayEnabled ? "reelPause" : "reelPlay");
-    reel.dataset.autoplay = "idle";
-    if (!autoplayEnabled || !reelVisible || reelHovered || reelFocused || document.hidden || reelProjects.length < 2) return;
-    document.getElementById("reel-progress").replaceChildren(document.createElement("span"));
-    reel.dataset.autoplay = "running";
-    reelTimer = setTimeout(() => {
-      if (!motionEnabled || document.hidden || !reelVisible || reelHovered || reelFocused) return;
-      reelIndex = (reelIndex + 1) % reelProjects.length;
-      renderReel(true);
-    }, reelInterval);
-  }
-
-  function selectReel(index) {
-    if (!reelProjects.length) return;
-    reelAutoplay = false;
-    reelIndex = (index + reelProjects.length) % reelProjects.length;
-    renderReel(true, true);
+    const target = document.getElementById("featured");
+    if (!target) return;
+    target.innerHTML = featuredProjects.map(featureCard).join("");
+    featureObserver?.disconnect();
+    if ("IntersectionObserver" in window) {
+      featureObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle("case-visible", entry.isIntersecting));
+      }, {threshold: 0.08});
+      target.querySelectorAll(".case-card").forEach(card => featureObserver.observe(card));
+    }
   }
 
   function applyMotion() {
@@ -168,14 +140,6 @@
       button.title = label(motionEnabled ? "motionPause" : "motionPlay");
       button.querySelector(".motion-label").textContent = label("motion");
     });
-    const kineticStatus = document.querySelector(".kinetic-status span");
-    if (kineticStatus) kineticStatus.textContent = motionEnabled ? (language === "ko" ? "작동 중" : "In motion") : (language === "ko" ? "정지" : "Paused");
-    if (!motionEnabled) {
-      document.querySelectorAll(".reel-detail h3").forEach(element => element.getAnimations?.().forEach(animation => animation.cancel()));
-      document.getElementById("reel-stage")?.style.setProperty("--reel-offset", "0px");
-    }
-    document.dispatchEvent(new CustomEvent("portfolio:motion", {detail: {enabled: motionEnabled}}));
-    updateReelPlayback();
   }
 
   function setMotionChoice(enabled) {
@@ -184,22 +148,13 @@
     applyMotion();
   }
 
-  function updateScrollMotion() {
-    scrollFrame = undefined;
-    if (!motionEnabled || !reelVisible || !reel) return;
-    const stage = document.getElementById("reel-stage");
-    const rect = stage.getBoundingClientRect();
-    const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / innerHeight));
-    stage.style.setProperty("--reel-offset", (progress * 28).toFixed(2) + "px");
-  }
-
   function renderArchive() {
     const grid = document.getElementById("project-grid");
     const search = document.getElementById("project-search");
     const count = document.getElementById("catalog-count");
     if (!grid || !search || !count) return;
     const query = search.value.trim().toLowerCase();
-    const results = projects.filter(project => {
+    const results = listedProjects.filter(project => {
       const matchCategory = activeFilter === "all" || project.category === activeFilter;
       const searchable = [project.title, local(project.summary), project.summary.en, project.summary.ko, local(project.status), project.category, ...project.stack].join(" ").toLowerCase();
       return matchCategory && (!query || searchable.includes(query));
@@ -211,6 +166,13 @@
 
   function block(title, value, extra = "") {
     return value ? '<section class="detail-block ' + escape(extra) + '"><h2>' + escape(title) + '</h2><p>' + escape(local(value)) + '</p></section>' : "";
+  }
+
+  function galleryGroup(items, title, diagrams = false) {
+    if (!items.length) return "";
+    return '<section class="case-gallery"><h2>' + escape(title) + '</h2><div class="gallery-grid' + (diagrams ? ' diagram-gallery' : '') + '">' + items.map(item =>
+      '<figure class="gallery-item ' + escape(item.kind || 'landscape') + '"><a href="' + escape(local(item.src)) + '" target="_blank" rel="noopener" aria-label="' + escape(label("fullImage") + ' — ' + local(item.caption)) + '"><img src="' + escape(local(item.src)) +
+      '" alt="' + escape(local(item.alt)) + '" loading="lazy" decoding="async"></a><figcaption>' + escape(local(item.caption)) + '</figcaption></figure>').join("") + '</div></section>';
   }
 
   function renderDetail() {
@@ -227,13 +189,22 @@
     const artwork = visual(p);
     const metricInArtwork = !p.image && !p.flow && p.metric;
     const links = (p.links || []).map(item => '<a class="button button-outline" href="' + escape(item.url) + '">' + escape(local(item.label)) + ' ↗</a>').join("");
-    const previous = projects[index - 1];
-    const next = projects[index + 1];
+    const listedIndex = listedProjects.findIndex(project => project.id === p.id);
+    const previous = listedIndex >= 0 ? listedProjects[listedIndex - 1] : null;
+    const next = listedIndex >= 0 ? listedProjects[listedIndex + 1] : null;
+    const gallery = p.gallery || [];
+    const productScreens = galleryGroup(gallery.filter(item => item.kind !== "diagram"), label("screenshots"));
+    const diagrams = galleryGroup(gallery.filter(item => item.kind === "diagram"), label("architecture"), true);
+    const caption = p.image?.caption ? '<figcaption>' + escape(local(p.image.caption)) + '</figcaption>' : "";
+    const fullArtwork = p.image ? '<a class="detail-image-link" href="' + escape(local(p.image.src)) + '" target="_blank" rel="noopener" aria-label="' + escape(label("fullImage") + ' — ' + local(p.image.alt)) + '">' + artwork + '</a>' : artwork;
+    const art = artwork ? '<figure class="detail-visual">' + fullArtwork + caption + '</figure>' : "";
     target.innerHTML = '<section class="detail-heading"><p class="project-status">' + escape(local(p.status)) + '</p><h1>' + escape(p.title) + '</h1><p>' + escape(local(p.summary)) + '</p></section>' +
-      '<div class="detail-hero' + (artwork ? "" : " detail-hero-compact") + '">' + artwork + '<aside class="detail-summary">' +
-      (p.metric && !metricInArtwork ? '<h2>' + escape(label("proof")) + '</h2>' + metric(p) : "") +
+      '<div class="detail-hero' + (artwork ? "" : " detail-hero-compact") + '">' + art + '<aside class="detail-summary">' +
+      ((p.metric && !metricInArtwork) || p.highlight ? '<h2>' + escape(label("proof")) + '</h2>' + metric(p) : "") +
       '<h2>' + escape(label("stack")) + '</h2>' + renderTags(p.stack) + '</aside></div>' +
+      productScreens +
       '<div class="detail-body">' + block(label("problem"), detail.problem) + block(label("approach"), detail.approach) + block(label("result"), detail.result) + block(label("limit"), detail.limit, "limit") + '</div>' +
+      diagrams +
       (links ? '<div class="detail-links">' + links + '</div>' : "") +
       '<nav class="detail-navigation" aria-label="' + escape(language === "ko" ? "프로젝트 이동" : "Project navigation") + '">' +
       (previous ? '<a href="' + projectUrl(previous.id) + '">' + escape(label("previous")) + '</a>' : '<a href="projects.html">' + escape(label("all")) + '</a>') +
@@ -283,35 +254,6 @@
     }
   }
   applyLanguage(language);
-  if (reel) {
-    reelProjects.forEach(project => { if (project.image) { const image = new Image(); image.src = project.image.src; } });
-    reel.addEventListener("click", event => {
-      const choice = event.target.closest("[data-reel-index]");
-      const step = event.target.closest("[data-reel-step]");
-      if (choice) selectReel(Number(choice.dataset.reelIndex));
-      else if (step) selectReel(reelIndex + Number(step.dataset.reelStep));
-      else if (event.target.closest("[data-reel-play]")) {
-        reelAutoplay = !(motionEnabled && reelAutoplay);
-        if (reelAutoplay && !motionEnabled) setMotionChoice(true);
-        else updateReelPlayback();
-      }
-    });
-    const reelInfo = reel.querySelector(".reel-info");
-    reelInfo.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") { reelHovered = true; updateReelPlayback(); } });
-    reelInfo.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") { reelHovered = false; updateReelPlayback(); } });
-    reel.addEventListener("focusin", event => { reelFocused = !event.target.closest("[data-reel-play]"); updateReelPlayback(); });
-    reel.addEventListener("focusout", event => { if (!reel.contains(event.relatedTarget)) { reelFocused = false; updateReelPlayback(); } });
-    document.addEventListener("visibilitychange", updateReelPlayback);
-    window.addEventListener("scroll", () => { if (motionEnabled && reelVisible && scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollMotion); }, {passive: true});
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(entries => {
-        reelVisible = entries[0].isIntersecting;
-        reel.classList.toggle("is-visible", reelVisible);
-        updateScrollMotion();
-        updateReelPlayback();
-      }, {threshold: 0.08}).observe(reel);
-    } else { reelVisible = true; reel.classList.add("is-visible"); updateReelPlayback(); }
-  }
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
