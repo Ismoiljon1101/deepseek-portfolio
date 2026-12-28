@@ -103,7 +103,7 @@
       return matchCategory && (!query || searchable.includes(query));
     });
     grid.innerHTML = results.length ? results.map(project => card(project)).join("") : '<p class="empty-state">' + escape(label("noResults")) + '</p>';
-    count.textContent = (language === "ko" ? "총 " : "") + results.length + label("projects");
+    count.textContent = language === "ko" ? "총 " + results.length + label("projects") : results.length + (results.length === 1 ? " project" : " projects");
     document.querySelectorAll("[data-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter)));
   }
 
