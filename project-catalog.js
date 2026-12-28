@@ -49,17 +49,21 @@ window.portfolioProjects = [
     category: 'systems',
     status: { ko: '매장 도입 · 제품 개발 · 2025.12–현재', en: 'Restaurant deployment · product owner · Dec 2025–present' },
     featureStatus: { ko: '매장 운영 시스템 · 제품 설계 및 개발', en: 'Restaurant operations platform · product owner' },
-    featureSummary: { ko: '직원·고객·관리자 화면, 매장 로컬 서버, LAN 주방 프린터, Windows 설치 및 클라우드 라이선스를 연결한 실제 식당 운영 플랫폼.', en: 'An end-to-end restaurant platform connecting staff, customers and managers with an on-premises server, kitchen printers, Windows deployment and cloud licensing.' },
+    featureSummary: { ko: '고객·직원·관리자 앱부터 매장 로컬 서버, 주방 프린터, 클라우드 노드 관리 및 단계적 소프트웨어 배포까지 연결한 식당 운영 플랫폼.', en: 'A restaurant operating platform spanning three role-specific apps, an on-premises server, kitchen printers and a cloud control plane for node management and staged software releases.' },
     summary: {
-      ko: '매장 직원용 주문·테이블 관리, 고객용 QR 주문, 관리자용 메뉴·주문 관리, LAN 프린터와 클라우드 라이선스 관제를 연결한 로컬 퍼스트 레스토랑 운영 시스템입니다.',
-      en: 'A local-first restaurant operations platform connecting staff order and floor workflows, guest QR ordering, manager menus and orders, LAN printers, and cloud license management.'
+      ko: '고객 QR 주문, 직원용 주문 및 테이블 관리, 식당 관리자 앱, LAN 프린터 및 중앙 클라우드 관제를 연결한 로컬 퍼스트 레스토랑 운영 플랫폼입니다. 클라우드 관제는 식당 노드 등록, 라이선스 수명주기, 상태 모니터링 및 단계적 업데이트를 지원합니다.',
+      en: 'A local-first restaurant operating platform with separate guest, waiter and restaurant-admin apps, LAN printers and Mission Control, a cloud console for node registration, licensing, health monitoring and staged software updates.'
     },
     stack: ['NestJS', 'Bun', 'SQLite', 'Drizzle', 'React', 'Socket.IO', 'MongoDB', 'NSIS', 'ESC/POS', 'KSNET'],
     metric: { value: '6,000+', ko: '초기 도입 누적 주문 (자체 집계)', en: 'Orders in initial deployment (self-reported)' },
     image: { src: 'assets/projects/posboss-live-admin-menu.webp', alt: { ko: 'Big Brothers Burger에서 운영 중인 PosBoss 메뉴 관리 화면', en: 'Live PosBoss menu-management interface at Big Brothers Burger' }, kind: 'landscape', caption: { ko: 'Big Brothers Burger 운영 화면 · 이중 언어 메뉴 및 상품 검색', en: 'Live restaurant admin · bilingual menu catalog and item search' } },
     gallery: [
       { src: 'assets/projects/posboss-live-guest-category.webp', kind: 'portrait', caption: { ko: '운영 중인 고객 메뉴 · 카테고리 선택 및 실시간 상품 목록', en: 'Live guest menu · category filtering and current catalog' }, alt: { ko: 'PosBoss 고객 메뉴의 패스트푸드 카테고리', en: 'PosBoss guest Fast Food category' } },
+      { src: 'assets/projects/posboss-live-waiter-category.webp', kind: 'portrait', caption: { ko: '운영 중인 직원 앱 · 카테고리 선택 및 주문 입력 제어', en: 'Live waiter app · category filtering and order-entry controls' }, alt: { ko: 'PosBoss 직원용 메뉴 카테고리 화면', en: 'PosBoss waiter category and order-entry interface' } },
       { src: 'assets/projects/posboss-live-guest-detail.webp', kind: 'portrait', caption: { ko: '운영 중인 상품 상세 · 추가 옵션과 수량 선택', en: 'Live product detail · add-ons and quantity selection' }, alt: { ko: '버거 상품 상세와 추가 옵션 선택 인터페이스', en: 'Burger product detail and add-on selection interface' } },
+      { src: 'assets/projects/posboss-live-waiter-menu.webp', kind: 'portrait', caption: { ko: '운영 중인 직원 앱 · 한국어 메뉴, 검색 및 상품 관리 제어', en: 'Live waiter app · Korean menu, search and item controls' }, alt: { ko: '직원용 PosBoss 전체 상품 목록', en: 'PosBoss waiter full menu catalog' } },
+      { src: 'assets/projects/posboss-live-mission-updates-redacted.webp', kind: 'landscape', caption: { ko: 'Mission Control · 카나리아 검증 및 단계적 릴리스 관리 (운영 값 가림 처리)', en: 'Mission Control · canary verification and staged release management (operational values redacted)' }, alt: { ko: '카나리아 및 안정 채널을 제공하는 PosBoss 업데이트 화면', en: 'PosBoss release control with canary and stable update channels' } },
+      { src: 'assets/projects/posboss-live-mission-overview-redacted.webp', kind: 'landscape', caption: { ko: 'Mission Control · 노드 등록, 상태 및 갱신 모니터링 (운영 값 가림 처리)', en: 'Mission Control · node registration, health and renewal monitoring (operational values redacted)' }, alt: { ko: 'PosBoss 클라우드 노드 상태 관제 화면', en: 'PosBoss cloud node monitoring dashboard' } },
       { src: 'assets/projects/posboss-live-guest-catalog.webp', kind: 'portrait', caption: { ko: '운영 중인 고객 메뉴 · 인기 상품 및 품절 상태 표시', en: 'Live guest menu · popular items and availability' }, alt: { ko: 'PosBoss 고객 상품 목록 및 품절 표시', en: 'PosBoss customer catalog with availability state' } },
       { src: 'assets/projects/posboss-staff-floor.webp', kind: 'portrait', caption: { ko: '직원용 매장 테이블 배치 및 주문 진입 화면 · 기존 공개 데모', en: 'Staff floor plan and order entry · previously published demo' }, alt: { ko: 'PosBoss 직원용 테이블 배치 화면', en: 'PosBoss staff floor-plan interface' } },
       { src: 'assets/projects/posboss-live-admin-categories.webp', kind: 'landscape', caption: { ko: '운영 중인 관리자 화면 · 다국어 메뉴 그룹 관리', en: 'Live restaurant admin · bilingual category management' }, alt: { ko: 'PosBoss 다국어 메뉴 카테고리 관리 화면', en: 'PosBoss bilingual category administration' } },
@@ -72,16 +76,16 @@ window.portfolioProjects = [
         en: 'A restaurant needed to keep taking orders through internet outages with its existing PC and printer.'
       },
       approach: {
-        ko: 'Bun·NestJS 로컬 서버와 SQLite를 매장에 배치해 직원·관리자·고객 PWA를 연결했습니다. Socket.IO 실시간 상태 동기화, ESC/POS 프린터 검색과 오류 처리, Windows TCP 연결 시간 제한, 설치 파일 및 MongoDB 기반 클라우드 라이선스 관리를 구축했습니다. 기존 공개 기록에는 KSNET 카드 승인 연동도 포함됩니다.',
-        en: 'Deployed a Bun/NestJS and SQLite server on the restaurant network, connecting staff, manager and guest PWAs. Built real-time Socket.IO updates, ESC/POS printer discovery and error handling, Windows TCP connection deadlines, a Windows installer and a MongoDB-backed cloud licensing service. Published engineering evidence also documents KSNET card-approval integration.'
+        ko: 'Bun·NestJS 로컬 서버와 SQLite를 매장에 배치해 직원·관리자·고객 PWA를 연결했습니다. Socket.IO 실시간 상태 동기화, ESC/POS 프린터 검색과 오류 처리, Windows TCP 연결 시간 제한, 설치 파일 및 MongoDB 기반 클라우드 라이선스 관리를 구축했습니다. 중앙 관제는 노드 수명주기, 하트비트, 카나리아와 안정 채널의 버전 및 배포 상태를 추적합니다. 기존 공개 기록에는 KSNET 카드 승인 연동도 포함됩니다.',
+        en: 'Deployed a Bun/NestJS and SQLite server on the restaurant network, connecting waiter, manager and guest PWAs. Built real-time Socket.IO updates, ESC/POS printer discovery and error handling, Windows TCP connection deadlines, a Windows installer and a MongoDB-backed cloud licensing service. Mission Control tracks node lifecycle and heartbeats, with canary and stable release channels and per-node update status. Published engineering evidence also documents KSNET card-approval integration.'
       },
       result: {
-        ko: '초기 QR 주문 POS는 실제 식당에서 초기 몇 달간 6,000건 이상의 주문을 처리했습니다(자체 집계). Big Brothers Burger의 현재 공개 메뉴, 상품 상세와 옵션 화면, 관리자 메뉴 및 카테고리 관리와 매장 테이블 배치 화면을 확인했습니다. 후속 PosBoss는 기존 매장 PC와 LAN 프린터를 활용하는 배포 모델을 제공합니다.',
-        en: 'The initial QR POS deployment handled more than 6,000 orders in its first months (self-reported). At Big Brothers Burger, verified the current public menu, product-detail options, authenticated menu and category management, and the restaurant floor view. The rebuilt PosBoss supports deployment on existing store PCs and LAN printers.'
+        ko: '초기 QR 주문 POS는 실제 식당에서 초기 몇 달간 6,000건 이상의 주문을 처리했습니다(자체 집계). Big Brothers Burger에서 현재 고객 메뉴, 직원용 카테고리 필터 및 테이블 화면, 관리자 메뉴 및 카테고리 관리, 중앙 관제의 노드 목록 및 릴리스 추적 화면을 확인했습니다. 후속 PosBoss는 기존 매장 PC와 LAN 프린터를 활용하는 배포 모델을 제공합니다.',
+        en: 'The initial QR POS deployment handled more than 6,000 orders in its first months (self-reported). Verified the live Big Brothers Burger guest catalog and product options, authenticated waiter floor and menu filtering, restaurant-admin catalog management, and the central control plane’s node registry and release-tracking interface. The rebuilt PosBoss supports deployment on existing store PCs and LAN printers.'
       },
       limit: {
-        ko: '누적 주문 수는 초기 도입 자체 집계입니다. 현재 운영 화면은 읽기 전용 확인을 통해 캡처했으며 기존 직원 및 관리자 주문 화면은 기존 공개 기록입니다. 주문 및 결제 테스트는 실시하지 않았습니다.',
-        en: 'The order count is self-reported from the initial deployment. Current guest and management screens were captured during read-only verification. Historical staff and order-management screens are labeled; order and payment submission were outside this check.'
+        ko: '누적 주문 수는 초기 도입 자체 집계입니다. 운영 화면은 읽기 전용으로 확인했으며 클라우드 관제의 운영 값은 가렸습니다. 기존 직원 테이블 배치 및 관리자 주문 화면은 기존 공개 기록입니다. 주문·결제 및 업데이트 배포는 검증 범위에 포함되지 않았습니다.',
+        en: 'The order count is self-reported from the initial deployment. Live app and control-plane screens were captured during read-only verification, with operational values redacted where needed. Historical floor and order-management screenshots are labeled. Order, payment and release-rollout execution were outside this check.'
       }
     }
   },
